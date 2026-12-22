@@ -36,13 +36,20 @@ resolve_aoi_crs <- function(aoi, aoi_crs = NULL) {
     }
   }
 
-  object_crs <- tryCatch(
-    terra::crs(aoi),
-    error = function(e) ""
-  )
+  # Numeric bboxes, matrices and extents never carry a CRS. Do not ask
+  # terra::crs() about them: with the raster package loaded it returns NA
+  # (raster registers a crs() method for ANY), which must not count as a CRS.
+  object_crs <- if (is.numeric(aoi) || is.matrix(aoi) ||
+                    inherits(aoi, "SpatExtent")) {
+    ""
+  } else {
+    tryCatch(terra::crs(aoi), error = function(e) "")
+  }
 
-  # Successfully found CRS?
-  has_object_crs <- nzchar(object_crs)
+  # Successfully found CRS? Only a non-empty character string counts (an sp
+  # `CRS` object or NA from another package's method does not).
+  has_object_crs <- is.character(object_crs) && length(object_crs) == 1L &&
+    !is.na(object_crs) && nzchar(object_crs)
 
   if (has_object_crs && !is.null(aoi_crs)) {
     return(.make_result(

@@ -1,6 +1,6 @@
 Package: firex
 Title: Access Wildfire Resilience Index Data
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
     person("Emily", "Miller", role = "aut"),
     person("Ixel", "Medrano", role = "aut"),
@@ -10,27 +10,49 @@ Authors@R: c(
     person("Carlo", "Broderick", email = "carlobroderick@ucsb.edu", role = "cre"),
     person("National Center for Ecological Analysis and Synthesis (NCEAS)", role = "cph")
   )
-Description: Provides access to the Wildfire Resilience Index (WRI)
-    dataset through cloud-hosted data querying. Allows users to query,
-    subset, and retrieve high-resolution geospatial layers measuring
-    wildfire resilience across western U.S. states, British Columbia, and
-    the Yukon. Data are retrieved from the Knowledge Network for
+Description: Find, fetch, summarise and map the Wildfire Resilience
+    Index (WRI), a 90 m index of wildfire resilience across twelve western
+    U.S. states, British Columbia and Yukon built from eight domains (air
+    quality, communities, infrastructure, livelihoods, natural habitats,
+    sense of place, species and water). Browse and search the 82 layers,
+    turn place names into areas of interest, stream only the cells you need
+    from cloud-optimized GeoTIFFs at any resolution, build place report
+    cards against West-wide benchmarks, and draw publication-ready static
+    and interactive maps. Data are retrieved from the Knowledge Network for
     Biocomplexity web service at
     <https://knb.ecoinformatics.org/data/wri-data-processing/cogs/>.
+    Bundled boundaries come from the U.S. Census Bureau and Natural Earth;
+    optional geocoding uses OpenStreetMap Nominatim.
 License: MIT + file LICENSE
 URL: https://ignitr-package.github.io/firex/,
     https://github.com/ignitR-package/firex,
     https://knb.ecoinformatics.org/data/wri-data-processing/cogs/
 BugReports: https://github.com/ignitR-package/firex/issues
 Imports:
-    terra,
-    rstac
+    ggplot2 (>= 3.5.0),
+    graphics,
+    grDevices,
+    jsonlite,
+    stats,
+    terra (>= 1.7-39),
+    tools,
+    utils
 Suggests:
+    bslib,
+    htmlwidgets,
     knitr,
-    rmarkdown,
+    leaflet,
     pkgload,
-    testthat (>= 3.0.0)
+    raster,
+    rmarkdown,
+    sf,
+    sp,
+    shiny,
+    testthat (>= 3.0.0),
+    withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Encoding: UTF-8
-RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.1.0)
+Config/roxygen2/version: 8.1.2

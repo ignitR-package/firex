@@ -1,5 +1,5 @@
 # =============================================================================
-# STAC Helper Functions (Internal) — devtools::load_all() workflow
+# STAC Helper Functions (Internal) - devtools::load_all() workflow
 #
 # ASSUMPTIONS:
 # - Dev workflow (not installed) is OK
@@ -19,23 +19,22 @@
 `%||%` <- function(a, b) if (!is.null(a)) a else b
 
 # -----------------------------------------------------------------------------
-# INTERNAL: REQUIRE rstac
+# INTERNAL: STAC JSON READER
 # -----------------------------------------------------------------------------
 
-#' Require rstac
+#' Read one STAC JSON document
 #'
-#' Checks that `rstac` is installed before reading STAC files.
+#' The bundled catalog is plain local JSON, so it is parsed with jsonlite
+#' (lists are kept as lists). firex 0.1 used rstac::read_stac() for this;
+#' rstac now pulls in sf/s2/httr2, which is far more than reading local files
+#' needs.
 #'
-#' @return `NULL`, invisibly. Errors if `rstac` is not installed.
+#' @param path Path to a STAC catalog, collection or item JSON file.
+#' @return The parsed JSON as a nested list.
 #' @keywords internal
 #' @noRd
-.wri_require_rstac <- function() {
-  if (!requireNamespace("rstac", quietly = TRUE)) {
-    stop(
-      "Package 'rstac' is required. Install it with install.packages('rstac').",
-      call. = FALSE
-    )
-  }
+.wri_read_stac_json <- function(path) {
+  jsonlite::read_json(path, simplifyVector = FALSE)
 }
 
 # -----------------------------------------------------------------------------
@@ -81,7 +80,16 @@ wri_get_pkg_path <- function() {
 
   pkg_path <- tryCatch(pkgload::pkg_path(), error = function(e) NA_character_)
 
-  if (!is.na(pkg_path) && nzchar(pkg_path) && dir.exists(pkg_path)) {
+  # pkgload::pkg_path() finds whatever package the working directory is in.
+  # Only treat it as the firex source tree when its DESCRIPTION says so;
+  # otherwise an installed firex would read another project's inst/ files.
+  is_firex <- !is.na(pkg_path) && nzchar(pkg_path) && isTRUE(tryCatch(
+    identical(unname(read.dcf(file.path(pkg_path, "DESCRIPTION"),
+                              fields = "Package")[1, 1]), "firex"),
+    error = function(e) FALSE
+  ))
+
+  if (is_firex && dir.exists(pkg_path)) {
     return(normalizePath(pkg_path, winslash = "/", mustWork = TRUE))
   }
 
@@ -265,13 +273,12 @@ wri_item_assets_df <- function(item_obj, item_file) {
 
 #' Read the root STAC catalog
 #'
-#' @return A STAC object returned by `rstac::read_stac()`.
+#' @return The parsed root STAC catalog (a nested list).
 #' @keywords internal
 #' @noRd
 wri_read_stac_root <- function() {
-  .wri_require_rstac()
   stac_path <- wri_resolve_stac_path()
-  rstac::read_stac(stac_path)
+  .wri_read_stac_json(stac_path)
 }
 
 # -----------------------------------------------------------------------------
@@ -288,8 +295,6 @@ wri_read_stac_root <- function() {
 #' @noRd
 wri_read_stac_tree <- function() {
 
-  .wri_require_rstac()
-
   catalog_path <- wri_resolve_stac_path()
   visited <- new.env(parent = emptyenv())
 
@@ -301,7 +306,7 @@ wri_read_stac_tree <- function() {
       return(get(path, envir = visited, inherits = FALSE))
     }
 
-    stac_obj <- rstac::read_stac(path)
+    stac_obj <- .wri_read_stac_json(path)
     assign(path, stac_obj, envir = visited)
     stac_obj
   }

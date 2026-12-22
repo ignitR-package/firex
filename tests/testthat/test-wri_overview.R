@@ -1,12 +1,15 @@
 # Input validation -------------------------------------------------------------
 
-# Caching is reserved but not implemented yet.
-test_that("wri_overview rejects fresh = FALSE", {
-  expect_error(
-    wri_overview(fresh = FALSE),
-    "`fresh = FALSE` is not implemented yet. The catalog is always rebuilt from disk.",
-    fixed = TRUE
-  )
+# fresh = FALSE reuses the catalog cached for the session (0.2.0 behaviour;
+# in 0.1.0 it was reserved and raised an error).
+test_that("wri_overview(fresh = FALSE) reuses the session cache", {
+  first <- wri_overview(fresh = TRUE)
+  cached <- wri_overview(fresh = FALSE)
+  expect_s3_class(cached, "wri_overview")
+  expect_named(cached, c("path", "built_at", "data", "wri_df"))
+  expect_identical(cached$built_at, first$built_at)
+  expect_identical(cached$wri_df, first$wri_df)
+  expect_error(wri_overview(fresh = NA), "`fresh` must be TRUE or FALSE.", fixed = TRUE)
 })
 
 # Result shape -----------------------------------------------------------------

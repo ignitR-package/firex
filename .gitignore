@@ -10,9 +10,14 @@
 
 R/explore.R
 R/list_layers.R
-R/get_layer.R
 docs
 integration_milestones.md
 kaiju_tests.qmd
 demo_output/
 inst/demos/demo_output/wri_extract_size_cache/
+
+# R CMD build / check by-products
+Rplots.pdf
+tests/testthat/_problems/
+*.Rcheck
+firex_*.tar.gz

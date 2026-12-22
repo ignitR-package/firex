@@ -27,13 +27,12 @@ test_that("layer_info rejects empty string", {
   )
 })
 
-# Caching is reserved but not implemented yet.
-test_that("layer_info rejects fresh = FALSE", {
-  expect_error(
-    layer_info("WRI_score", fresh = FALSE),
-    "`fresh = FALSE` is not implemented yet. The catalog is always rebuilt from disk.",
-    fixed = TRUE
-  )
+# fresh = FALSE reuses the session cache (0.2.0; it raised an error in 0.1.0).
+test_that("layer_info(fresh = FALSE) uses the session cache", {
+  fresh <- layer_info("WRI_score", fresh = TRUE)
+  cached <- layer_info("WRI_score", fresh = FALSE)
+  expect_identical(cached, fresh)
+  expect_equal(cached$label, "Wildfire Resilience Index score")
 })
 
 # Unknown ids should produce a helpful catalog error.

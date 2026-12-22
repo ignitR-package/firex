@@ -7,12 +7,37 @@
 wri_overview(fresh = TRUE)
 }
 \arguments{
-\item{fresh}{Logical. If TRUE (default), rebuilds the catalog from disk.
-If FALSE, not implemented yet (reserved for caching).}
+\item{fresh}{Logical. If `TRUE` (default), re-reads the catalog from disk
+(and refreshes the session cache). If `FALSE`, reuses the catalog
+already read in this session, reading it only the first time.}
 }
 \value{
-An object of class `wri_overview`.
+An object of class `wri_overview`: a list with elements `path`
+  (catalog file), `built_at` (when the catalog was read), `data` (the STAC
+  tree: `catalog_path`, `catalog`, `collections`, `items`) and `wri_df`
+  (one row per item asset; see [wri_overview_df()]).
 }
 \description{
-Reads the local STAC catalog and returns a `wri_overview` object.
+Reads the STAC catalog bundled with firex and returns a `wri_overview`
+object holding the raw STAC tree and a flattened table of its items. Most
+users will find [wri_layers()] friendlier; `wri_overview()` is the
+low-level view of the STAC metadata.
 }
+\details{
+The parsed catalog is cached for the session, so repeated calls with
+`fresh = FALSE` are instant.
+}
+\examples{
+ov <- wri_overview(fresh = FALSE)
+ov
+nrow(ov$wri_df)
+
+}
+\seealso{
+Other legacy:
+\code{\link[=layer_info]{layer_info()}},
+\code{\link[=print.wri_overview]{print.wri_overview()}},
+\code{\link[=query_stac_flexible]{query_stac_flexible()}},
+\code{\link[=wri_overview_df]{wri_overview_df()}}
+}
+\concept{legacy}

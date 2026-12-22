@@ -12,9 +12,21 @@
 \item{...}{Additional arguments passed to the S3 method. Currently unused.}
 }
 \value{
-Called for its side effect of printing a summary.
+`x`, invisibly (called for its side effect of printing).
 }
 \description{
-Prints a compact summary of collections and layer metadata for a
+Prints a compact summary of the collections and layer metadata in a
 `wri_overview` object.
 }
+\examples{
+print(wri_overview(fresh = FALSE))
+
+}
+\seealso{
+Other legacy:
+\code{\link[=layer_info]{layer_info()}},
+\code{\link[=query_stac_flexible]{query_stac_flexible()}},
+\code{\link[=wri_overview]{wri_overview()}},
+\code{\link[=wri_overview_df]{wri_overview_df()}}
+}
+\concept{legacy}

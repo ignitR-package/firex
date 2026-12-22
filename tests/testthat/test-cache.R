@@ -108,8 +108,12 @@ test_that("wri_cache_clear removes all files or only the requested layers", {
 })
 
 test_that("cache write failures only warn and return the raster", {
+  # A folder inside a regular file can never be created, on any OS (an
+  # absolute "/nonexistent" path is creatable on Windows, as C:\\...).
+  blocker <- withr::local_tempfile()
+  writeLines("not a directory", blocker)
   testthat::local_mocked_bindings(
-    wri_cache_dir = function() "/nonexistent-root-dir/firex-cache",
+    wri_cache_dir = function() file.path(blocker, "firex-cache"),
     .package = "firex"
   )
   r <- small_raster()

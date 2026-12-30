@@ -1,6 +1,19 @@
 # Articles
 
-### Vignettes
+### Using firex
+
+Maps, report cards and analysis with the 0.2 toolkit.
+
+- [Mapping the
+  WRI](https://ignitr-package.github.io/firex/articles/mapping.md):
+- [Report cards for
+  places](https://ignitr-package.github.io/firex/articles/place-profiles.md):
+- [Analysis
+  recipes](https://ignitr-package.github.io/firex/articles/analysis-recipes.md):
+
+### firex 0.1 workflows
+
+The original catalog and retrieval functions, which still work.
 
 - [Discovering Available
   Layers](https://ignitr-package.github.io/firex/articles/discovering-available-layers.md):

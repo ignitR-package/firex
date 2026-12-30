@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">firex</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -15,14 +15,23 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/firex.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/discovering-available-layers.html">Discovering Available Layers</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Using firex</h6></li>
+    <li><a class="dropdown-item" href="../articles/mapping.html">Mapping the WRI</a></li>
+    <li><a class="dropdown-item" href="../articles/place-profiles.html">Report cards for places</a></li>
+    <li><a class="dropdown-item" href="../articles/analysis-recipes.html">Analysis recipes</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>firex 0.1 workflows</h6></li>
+    <li><a class="dropdown-item" href="../articles/discovering-available-layers.html">Discovering Available Layers</a></li>
     <li><a class="dropdown-item" href="../articles/retrieving-layer-bounding-box.html">Retrieving a Layer by Bounding Box</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-objects-aoi.html">Using Spatial Objects as Areas of Interest</a></li>
     <li><a class="dropdown-item" href="../articles/comparing-layers-across-domains.html">Comparing Layers Across Domains</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/ignitR-package/firex/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -37,9 +46,9 @@
     </div>
 
     <div class="section level2">
-      <h2 id="all-functions">All functions<a class="anchor" aria-label="anchor" href="#all-functions"></a></h2>
+      <h2 id="discover">Discover<a class="anchor" aria-label="anchor" href="#discover"></a></h2>
 
-
+      <div class="section-desc"><p>What is in the index, and how it fits together.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -48,6 +57,122 @@
 
       <dl><dt>
 
+          <code><a href="wri_layers.html">wri_layers()</a></code>
+
+        </dt>
+        <dd>List the layers in the Wildfire Resilience Index</dd>
+
+        <dt>
+
+          <code><a href="print.wri_layers.html">print(<i>&lt;wri_layers&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Print a WRI layer listing</dd>
+
+        <dt>
+
+          <code><a href="wri_search.html">wri_search()</a></code>
+
+        </dt>
+        <dd>Search the WRI layers by keyword</dd>
+
+        <dt>
+
+          <code><a href="wri_describe.html">wri_describe()</a></code>
+
+        </dt>
+        <dd>Describe a WRI layer</dd>
+
+        <dt>
+
+          <code><a href="wri_tree.html">wri_tree()</a></code>
+
+        </dt>
+        <dd>Print the structure of the Wildfire Resilience Index</dd>
+
+        <dt>
+
+          <code><a href="wri_domains.html">wri_domains()</a></code>
+
+        </dt>
+        <dd>The eight WRI domains</dd>
+
+        <dt>
+
+          <code><a href="wri_children.html">wri_children()</a></code> <code><a href="wri_children.html">wri_parent()</a></code>
+
+        </dt>
+        <dd>Navigate the WRI hierarchy</dd>
+
+        <dt>
+
+          <code><a href="wri_check_availability.html">wri_check_availability()</a></code>
+
+        </dt>
+        <dd>Check that WRI layers are reachable on KNB</dd>
+      </dl></div><div class="section level2">
+      <h2 id="places">Places<a class="anchor" aria-label="anchor" href="#places"></a></h2>
+
+      <div class="section-desc"><p>Turn place names or coordinates into areas of interest (bundled boundaries, optional geocoding).</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wri_place.html">wri_place()</a></code>
+
+        </dt>
+        <dd>Turn place names into polygons</dd>
+
+        <dt>
+
+          <code><a href="wri_point.html">wri_point()</a></code>
+
+        </dt>
+        <dd>Buffered points from coordinates</dd>
+
+        <dt>
+
+          <code><a href="wri_place_names.html">wri_place_names()</a></code>
+
+        </dt>
+        <dd>Browse the bundled place names</dd>
+
+        <dt>
+
+          <code><a href="wri_boundaries.html">wri_boundaries()</a></code>
+
+        </dt>
+        <dd>Bundled state, province and county boundaries</dd>
+
+        <dt>
+
+          <code><a href="wri_study_area.html">wri_study_area()</a></code>
+
+        </dt>
+        <dd>Outline of the WRI study area</dd>
+      </dl></div><div class="section level2">
+      <h2 id="retrieve">Retrieve<a class="anchor" aria-label="anchor" href="#retrieve"></a></h2>
+
+      <div class="section-desc"><p>Stream layers from KNB at any resolution, cache them, or download whole files.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wri_get.html">wri_get()</a></code>
+
+        </dt>
+        <dd>Fetch several WRI layers as one aligned raster stack</dd>
+
+        <dt>
+
           <code><a href="get_layer.html">get_layer()</a></code>
 
         </dt>
@@ -55,10 +180,321 @@
 
         <dt>
 
-          <code><a href="layer_info.html">layer_info()</a></code>
+          <code><a href="wri_get_domain.html">wri_get_domain()</a></code>
 
         </dt>
-        <dd>Get metadata for one WRI layer</dd>
+        <dd>Fetch all layers of a domain</dd>
+
+        <dt>
+
+          <code><a href="wri_download.html">wri_download()</a></code>
+
+        </dt>
+        <dd>Download complete WRI layers</dd>
+
+        <dt>
+
+          <code><a href="wri_vsi_path.html">wri_vsi_path()</a></code>
+
+        </dt>
+        <dd>GDAL virtual file system path for WRI layers</dd>
+
+        <dt>
+
+          <code><a href="wri_cache_dir.html">wri_cache_dir()</a></code>
+
+        </dt>
+        <dd>Where firex caches retrieved rasters</dd>
+
+        <dt>
+
+          <code><a href="wri_cache_list.html">wri_cache_list()</a></code>
+
+        </dt>
+        <dd>List cached rasters</dd>
+
+        <dt>
+
+          <code><a href="wri_cache_clear.html">wri_cache_clear()</a></code>
+
+        </dt>
+        <dd>Delete cached rasters</dd>
+      </dl></div><div class="section level2">
+      <h2 id="analyze">Analyze<a class="anchor" aria-label="anchor" href="#analyze"></a></h2>
+
+      <div class="section-desc"><p>Report cards, place summaries, statistics and West-wide benchmarks.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wri_profile.html">wri_profile()</a></code> <code><a href="wri_profile.html">print(<i>&lt;wri_profile&gt;</i>)</a></code> <code><a href="wri_profile.html">plot(<i>&lt;wri_profile&gt;</i>)</a></code> <code><a href="wri_profile.html">as.data.frame(<i>&lt;wri_profile&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Profile of a place across all WRI domains (a "report card")</dd>
+
+        <dt>
+
+          <code><a href="wri_compare.html">wri_compare()</a></code> <code><a href="wri_compare.html">print(<i>&lt;wri_comparison&gt;</i>)</a></code> <code><a href="wri_compare.html">plot(<i>&lt;wri_comparison&gt;</i>)</a></code> <code><a href="wri_compare.html">as.data.frame(<i>&lt;wri_comparison&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Profiles of several places, side by side</dd>
+
+        <dt>
+
+          <code><a href="wri_extract.html">wri_extract()</a></code>
+
+        </dt>
+        <dd>Values (or summaries) of layers for places</dd>
+
+        <dt>
+
+          <code><a href="wri_stats.html">wri_stats()</a></code>
+
+        </dt>
+        <dd>Summary statistics for each layer</dd>
+
+        <dt>
+
+          <code><a href="wri_benchmarks.html">wri_benchmarks()</a></code>
+
+        </dt>
+        <dd>West-wide benchmark statistics for every WRI layer</dd>
+
+        <dt>
+
+          <code><a href="wri_relative.html">wri_relative()</a></code>
+
+        </dt>
+        <dd>Values relative to the West (or to the area itself)</dd>
+
+        <dt>
+
+          <code><a href="wri_classify.html">wri_classify()</a></code>
+
+        </dt>
+        <dd>Classify scores into ordered classes</dd>
+
+        <dt>
+
+          <code><a href="wri_hotspots.html">wri_hotspots()</a></code>
+
+        </dt>
+        <dd>Hotspots: the lowest (or highest) scoring share of an area</dd>
+
+        <dt>
+
+          <code><a href="wri_correlation.html">wri_correlation()</a></code> <code><a href="wri_correlation.html">print(<i>&lt;wri_correlation&gt;</i>)</a></code> <code><a href="wri_correlation.html">plot(<i>&lt;wri_correlation&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Correlation between layers</dd>
+
+        <dt>
+
+          <code><a href="wri_as_df.html">wri_as_df()</a></code>
+
+        </dt>
+        <dd>Raster cells as a data.frame</dd>
+      </dl></div><div class="section level2">
+      <h2 id="visualize">Visualize<a class="anchor" aria-label="anchor" href="#visualize"></a></h2>
+
+      <div class="section-desc"><p>Publication-ready static maps and charts (ggplot2), palettes and theme.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wri_map.html">wri_map()</a></code>
+
+        </dt>
+        <dd>Map a WRI layer</dd>
+
+        <dt>
+
+          <code><a href="wri_map_grid.html">wri_map_grid()</a></code>
+
+        </dt>
+        <dd>Small-multiple maps of several WRI layers</dd>
+
+        <dt>
+
+          <code><a href="wri_map_domains.html">wri_map_domains()</a></code>
+
+        </dt>
+        <dd>Map all WRI domain scores at once</dd>
+
+        <dt>
+
+          <code><a href="wri_map_bivariate.html">wri_map_bivariate()</a></code>
+
+        </dt>
+        <dd>Bivariate map of two WRI layers</dd>
+
+        <dt>
+
+          <code><a href="wri_plot_profile.html">wri_plot_profile()</a></code>
+
+        </dt>
+        <dd>Plot a place profile (report card) as a lollipop chart</dd>
+
+        <dt>
+
+          <code><a href="wri_plot_scorecard.html">wri_plot_scorecard()</a></code>
+
+        </dt>
+        <dd>Scorecard heatmap of a place profile</dd>
+
+        <dt>
+
+          <code><a href="wri_plot_compare.html">wri_plot_compare()</a></code>
+
+        </dt>
+        <dd>Compare places domain by domain</dd>
+
+        <dt>
+
+          <code><a href="wri_plot_distribution.html">wri_plot_distribution()</a></code>
+
+        </dt>
+        <dd>Distribution of WRI values (histogram)</dd>
+
+        <dt>
+
+          <code><a href="wri_plot_correlation.html">wri_plot_correlation()</a></code>
+
+        </dt>
+        <dd>Plot a correlation matrix as a lower-triangle heatmap</dd>
+
+        <dt>
+
+          <code><a href="wri_plot_structure.html">wri_plot_structure()</a></code>
+
+        </dt>
+        <dd>The structure of the Wildfire Resilience Index (sunburst)</dd>
+
+        <dt>
+
+          <code><a href="wri_palette.html">wri_palette()</a></code>
+
+        </dt>
+        <dd>WRI colour palettes</dd>
+
+        <dt>
+
+          <code><a href="theme_wri.html">theme_wri()</a></code>
+
+        </dt>
+        <dd>The firex ggplot2 theme</dd>
+
+        <dt>
+
+          <code><a href="scale_fill_wri_c.html">scale_fill_wri_c()</a></code>
+
+        </dt>
+        <dd>Continuous WRI fill scale</dd>
+
+        <dt>
+
+          <code><a href="scale_fill_wri_d.html">scale_fill_wri_d()</a></code>
+
+        </dt>
+        <dd>Discrete (classified) WRI fill scale</dd>
+
+        <dt>
+
+          <code><a href="scale_fill_wri_diverging.html">scale_fill_wri_diverging()</a></code>
+
+        </dt>
+        <dd>Diverging WRI fill scale</dd>
+
+        <dt>
+
+          <code><a href="scale_colour_wri_domain.html">scale_colour_wri_domain()</a></code> <code><a href="scale_colour_wri_domain.html">scale_color_wri_domain()</a></code> <code><a href="scale_colour_wri_domain.html">scale_fill_wri_domain()</a></code>
+
+        </dt>
+        <dd>Domain colour scales</dd>
+      </dl></div><div class="section level2">
+      <h2 id="interactive">Interactive<a class="anchor" aria-label="anchor" href="#interactive"></a></h2>
+
+      <div class="section-desc"><p>Leaflet maps and the point-and-click explorer app.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wri_map_interactive.html">wri_map_interactive()</a></code>
+
+        </dt>
+        <dd>Interactive web map of WRI layers</dd>
+
+        <dt>
+
+          <code><a href="wri_explorer.html">wri_explorer()</a></code>
+
+        </dt>
+        <dd>Explore the WRI in your browser</dd>
+      </dl></div><div class="section level2">
+      <h2 id="formulas">Formulas<a class="anchor" aria-label="anchor" href="#formulas"></a></h2>
+
+      <div class="section-desc"><p>The published WRI formulas, for rebuilding scores and what-if scenarios.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wri_dimension_score.html">wri_dimension_score()</a></code>
+
+        </dt>
+        <dd>Dimension score (status, resistance or recovery) from indicators</dd>
+
+        <dt>
+
+          <code><a href="wri_resilience.html">wri_resilience()</a></code>
+
+        </dt>
+        <dd>Resilience from resistance and recovery</dd>
+
+        <dt>
+
+          <code><a href="wri_domain_score.html">wri_domain_score()</a></code>
+
+        </dt>
+        <dd>Domain score from status and resilience</dd>
+
+        <dt>
+
+          <code><a href="wri_composite.html">wri_composite()</a></code>
+
+        </dt>
+        <dd>WRI score (composite) from domain scores</dd>
+      </dl></div><div class="section level2">
+      <h2 id="legacy-api">Legacy 0.1 API<a class="anchor" aria-label="anchor" href="#legacy-api"></a></h2>
+
+      <div class="section-desc"><p>The original STAC catalog functions, kept with unchanged arguments.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wri_overview.html">wri_overview()</a></code>
+
+        </dt>
+        <dd>Read the WRI STAC catalog</dd>
 
         <dt>
 
@@ -69,26 +505,27 @@
 
         <dt>
 
+          <code><a href="wri_overview_df.html">wri_overview_df()</a></code>
+
+        </dt>
+        <dd>Get the WRI STAC catalog as a data frame</dd>
+
+        <dt>
+
+          <code><a href="layer_info.html">layer_info()</a></code>
+
+        </dt>
+        <dd>Get metadata for one WRI layer</dd>
+
+        <dt>
+
           <code><a href="query_stac_flexible.html">query_stac_flexible()</a></code>
 
         </dt>
         <dd>Query STAC items flexibly by any property</dd>
-
-        <dt>
-
-          <code><a href="wri_overview.html">wri_overview()</a></code>
-
-        </dt>
-        <dd>Read the WRI STAC catalog</dd>
-
-        <dt>
-
-          <code><a href="wri_overview_df.html">wri_overview_df()</a></code>
-
-        </dt>
-        <dd>Get WRI catalog as a data frame</dd>
       </dl></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

@@ -1,7 +1,10 @@
 # Check whether a bounding box falls within a layer extent
 
 Checks whether a requested bounding box is fully contained within the
-extent of a layer bounding box.
+extent of a layer bounding box. Both boxes must be in the same CRS.
+firex checks WRI layers against the true grid extent in EPSG:5070 (the
+STAC item bbox in lon/lat is unreliable because the grid crosses the
+antimeridian).
 
 ## Usage
 
@@ -13,12 +16,12 @@ check_extent_overlap(bbox, layer_bbox)
 
 - bbox:
 
-  Numeric vector in the form `c(xmin, ymin, xmax, ymax)` in EPSG:4326.
+  Numeric vector in the form `c(xmin, ymin, xmax, ymax)`.
 
 - layer_bbox:
 
   Numeric vector in the form `c(xmin, ymin, xmax, ymax)` describing the
-  layer extent in EPSG:4326.
+  layer extent in the same CRS as `bbox`.
 
 ## Value
 

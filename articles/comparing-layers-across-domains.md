@@ -2,9 +2,26 @@
 
 The WRI measures resilience across eight domains: air quality,
 communities, infrastructure, livelihoods, natural habitats, sense of
-place, species, and water. Each domain has status, resistance,
-resilience, and recovery layers. This vignette shows how to retrieve
-several layers for the same area and compare them.
+place, species, and water. Each domain has a domain score (0-100) and
+resistance and resilience aggregates (0-1), and most also have a status
+aggregate (0-1); communities and the iconic-places sub-domain of sense
+of place have none. The domain score is 100 x mean(status, resilience),
+except for communities, infrastructure and iconic places, where it is
+100 x resilience (infrastructure’s status layer is only a presence mask;
+see
+[`?wri_domain_score`](https://ignitr-package.github.io/firex/reference/wri_domain_score.md)).
+Recovery is published only as indicators. This vignette shows how to
+retrieve several layers for the same area and compare them with the
+firex 0.1 functions. Since firex 0.2,
+[`wri_get()`](https://ignitr-package.github.io/firex/reference/wri_get.md),
+[`wri_map_grid()`](https://ignitr-package.github.io/firex/reference/wri_map_grid.md),
+[`wri_correlation()`](https://ignitr-package.github.io/firex/reference/wri_correlation.md)
+and
+[`wri_profile()`](https://ignitr-package.github.io/firex/reference/wri_profile.md)
+do the same in fewer lines; see
+[`vignette("analysis-recipes", package = "firex")`](https://ignitr-package.github.io/firex/articles/analysis-recipes.md)
+and
+[`vignette("place-profiles", package = "firex")`](https://ignitr-package.github.io/firex/articles/place-profiles.md).
 
 Start by browsing the catalog to identify the layers you want:
 
@@ -22,13 +39,15 @@ subset(
   wri_domain == "water",
   select = c(id, wri_dimension, data_type)
 )
-#>                                      id wri_dimension data_type
-#> 75                   water_domain_score  domain_score aggregate
-#> 76                     water_resilience    resilience aggregate
-#> 77                     water_resistance    resistance aggregate
-#> 80                         water_status        status aggregate
-#> 81  water_status_surface_water_quantity        status indicator
-#> 82    water_status_surface_water_timing        status indicator
+#>                                     id wri_dimension data_type
+#> 75                  water_domain_score  domain_score aggregate
+#> 76                    water_resilience    resilience aggregate
+#> 77                    water_resistance    resistance aggregate
+#> 78      water_resistance_drought_plans    resistance indicator
+#> 79    water_resistance_water_treatment    resistance indicator
+#> 80                        water_status        status aggregate
+#> 81 water_status_surface_water_quantity        status indicator
+#> 82   water_status_surface_water_timing        status indicator
 ```
 
 Retrieve two domain-level layers for the same area and compare them side
@@ -60,12 +79,15 @@ plot(stack, col = hcl.colors(100, "YlOrRd", rev = TRUE))
 
 # Compute pixel-level correlation between domains
 cor(values(water), values(air), use = "complete.obs")
-#> [1] 0.41
+#>                    air_quality_domain_score
+#> water_domain_score               -0.1213711
 ```
 
 You can retrieve any number of layers this way. For systematic
 comparisons, use [`lapply()`](https://rdrr.io/r/base/lapply.html) to
-iterate over a vector of layer IDs:
+iterate over a vector of layer IDs (or, since firex 0.2,
+`wri_get(water_ids, aoi = sb_bbox, aoi_crs = "EPSG:4326")` for one
+aligned multi-layer raster):
 
 ``` r
 

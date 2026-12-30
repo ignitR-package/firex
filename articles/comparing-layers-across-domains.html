@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">firex</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,16 +33,25 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/firex.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/discovering-available-layers.html">Discovering Available Layers</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Using firex</h6></li>
+    <li><a class="dropdown-item" href="../articles/mapping.html">Mapping the WRI</a></li>
+    <li><a class="dropdown-item" href="../articles/place-profiles.html">Report cards for places</a></li>
+    <li><a class="dropdown-item" href="../articles/analysis-recipes.html">Analysis recipes</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>firex 0.1 workflows</h6></li>
+    <li><a class="dropdown-item" href="../articles/discovering-available-layers.html">Discovering Available Layers</a></li>
     <li><a class="dropdown-item" href="../articles/retrieving-layer-bounding-box.html">Retrieving a Layer by Bounding Box</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-objects-aoi.html">Using Spatial Objects as Areas of Interest</a></li>
     <li><a class="dropdown-item" href="../articles/comparing-layers-across-domains.html">Comparing Layers Across Domains</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -72,9 +81,20 @@
     
 <p>The WRI measures resilience across eight domains: air quality,
 communities, infrastructure, livelihoods, natural habitats, sense of
-place, species, and water. Each domain has status, resistance,
-resilience, and recovery layers. This vignette shows how to retrieve
-several layers for the same area and compare them.</p>
+place, species, and water. Each domain has a domain score (0-100) and
+resistance and resilience aggregates (0-1), and most also have a status
+aggregate (0-1); communities and the iconic-places sub-domain of sense
+of place have none. The domain score is 100 x mean(status, resilience),
+except for communities, infrastructure and iconic places, where it is
+100 x resilience (infrastructure’s status layer is only a presence mask;
+see <code><a href="../reference/wri_domain_score.html">?wri_domain_score</a></code>). Recovery is published only as
+indicators. This vignette shows how to retrieve several layers for the
+same area and compare them with the firex 0.1 functions. Since firex
+0.2, <code><a href="../reference/wri_get.html">wri_get()</a></code>, <code><a href="../reference/wri_map_grid.html">wri_map_grid()</a></code>,
+<code><a href="../reference/wri_correlation.html">wri_correlation()</a></code> and <code><a href="../reference/wri_profile.html">wri_profile()</a></code> do the
+same in fewer lines; see
+<code><a href="../articles/analysis-recipes.html">vignette("analysis-recipes", package = "firex")</a></code> and
+<code><a href="../articles/place-profiles.html">vignette("place-profiles", package = "firex")</a></code>.</p>
 <p>Start by browsing the catalog to identify the layers you want:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ignitr-package.github.io/firex/">firex</a></span><span class="op">)</span></span>
@@ -89,13 +109,15 @@ several layers for the same area and compare them.</p>
 <span>  <span class="va">wri_domain</span> <span class="op">==</span> <span class="st">"water"</span>,</span>
 <span>  select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">wri_dimension</span>, <span class="va">data_type</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;                                      id wri_dimension data_type</span></span>
-<span><span class="co">#&gt; 75                   water_domain_score  domain_score aggregate</span></span>
-<span><span class="co">#&gt; 76                     water_resilience    resilience aggregate</span></span>
-<span><span class="co">#&gt; 77                     water_resistance    resistance aggregate</span></span>
-<span><span class="co">#&gt; 80                         water_status        status aggregate</span></span>
-<span><span class="co">#&gt; 81  water_status_surface_water_quantity        status indicator</span></span>
-<span><span class="co">#&gt; 82    water_status_surface_water_timing        status indicator</span></span></code></pre></div>
+<span><span class="co">#&gt;                                     id wri_dimension data_type</span></span>
+<span><span class="co">#&gt; 75                  water_domain_score  domain_score aggregate</span></span>
+<span><span class="co">#&gt; 76                    water_resilience    resilience aggregate</span></span>
+<span><span class="co">#&gt; 77                    water_resistance    resistance aggregate</span></span>
+<span><span class="co">#&gt; 78      water_resistance_drought_plans    resistance indicator</span></span>
+<span><span class="co">#&gt; 79    water_resistance_water_treatment    resistance indicator</span></span>
+<span><span class="co">#&gt; 80                        water_status        status aggregate</span></span>
+<span><span class="co">#&gt; 81 water_status_surface_water_quantity        status indicator</span></span>
+<span><span class="co">#&gt; 82   water_status_surface_water_timing        status indicator</span></span></code></pre></div>
 <p>Retrieve two domain-level layers for the same area and compare them
 side by side. The output of <code><a href="../reference/get_layer.html">get_layer()</a></code> is a terra
 <code>SpatRaster</code>, so standard terra operations work directly:</p>
@@ -122,10 +144,13 @@ side by side. The output of <code><a href="../reference/get_layer.html">get_laye
 <span></span>
 <span><span class="co"># Compute pixel-level correlation between domains</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/values.html" class="external-link">values</a></span><span class="op">(</span><span class="va">water</span><span class="op">)</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/values.html" class="external-link">values</a></span><span class="op">(</span><span class="va">air</span><span class="op">)</span>, use <span class="op">=</span> <span class="st">"complete.obs"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.41</span></span></code></pre></div>
+<span><span class="co">#&gt;                    air_quality_domain_score</span></span>
+<span><span class="co">#&gt; water_domain_score               -0.1213711</span></span></code></pre></div>
 <p>You can retrieve any number of layers this way. For systematic
 comparisons, use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply()</a></code> to iterate over a vector of layer
-IDs:</p>
+IDs (or, since firex 0.2,
+<code>wri_get(water_ids, aoi = sb_bbox, aoi_crs = "EPSG:4326")</code>
+for one aligned multi-layer raster):</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Retrieve all aggregate water-domain layers</span></span>
 <span><span class="va">water_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>

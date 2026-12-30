@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">firex</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,16 +33,25 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/firex.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/discovering-available-layers.html">Discovering Available Layers</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Using firex</h6></li>
+    <li><a class="dropdown-item" href="../articles/mapping.html">Mapping the WRI</a></li>
+    <li><a class="dropdown-item" href="../articles/place-profiles.html">Report cards for places</a></li>
+    <li><a class="dropdown-item" href="../articles/analysis-recipes.html">Analysis recipes</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>firex 0.1 workflows</h6></li>
+    <li><a class="dropdown-item" href="../articles/discovering-available-layers.html">Discovering Available Layers</a></li>
     <li><a class="dropdown-item" href="../articles/retrieving-layer-bounding-box.html">Retrieving a Layer by Bounding Box</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-objects-aoi.html">Using Spatial Objects as Areas of Interest</a></li>
     <li><a class="dropdown-item" href="../articles/comparing-layers-across-domains.html">Comparing Layers Across Domains</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -71,10 +80,15 @@
     
     
 <p>This vignette shows how to inspect the Wildfire Resilience Index
-(WRI) catalog before downloading data. Users start by listing available
-layers, then narrow the catalog to the layer ID they need. Catalog
-browsing reads the local STAC index bundled with the package, so this
-step does not require a large data download.</p>
+(WRI) catalog with the original firex 0.1 functions, which still work
+unchanged. Since firex 0.2, <code><a href="../reference/wri_layers.html">wri_layers()</a></code>,
+<code><a href="../reference/wri_search.html">wri_search()</a></code> and <code><a href="../reference/wri_describe.html">wri_describe()</a></code> offer a
+friendlier, labelled view of the same catalog; see
+<code><a href="../articles/firex.html">vignette("firex", package = "firex")</a></code>. The rest of this
+vignette shows how to inspect the catalog before downloading data. Users
+start by listing available layers, then narrow the catalog to the layer
+ID they need. Catalog browsing reads the local STAC index bundled with
+the package, so this step does not require a large data download.</p>
 <div class="section level2">
 <h2 id="setup">Setup<a class="anchor" aria-label="anchor" href="#setup"></a>
 </h2>
@@ -92,24 +106,19 @@ to see all domains, dimensions, and data types at a glance:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/wri_overview.html">wri_overview</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre class="text"><code>WRI DATA SUMMARY
 -------------------
-Read at:      2026-05-11 16:07:50
-
-Layer ID Naming Convention: wri_domain + wri_dimension + data_type
-
+Read at: 2026-12-09 16:39:24
+Layer ID naming convention: &lt;domain&gt;_&lt;dimension&gt;[_&lt;indicator&gt;]
 Collections (1): wri_ignitR
-
-Unique wri_domain values (11): air_quality, communities, iconic_places,
-iconic_species, infrastructure, livelihoods, natural_habitats,
-sense_of_place, species, unknown, water
-
+Unique wri_domain values (11): air_quality, communities, iconic_places, iconic_species, infrastructure, livelihoods, natural_habitats, sense_of_place, species, unknown, water
 Unique data_type values (3): aggregate, final_score, indicator
-
-Unique wri_dimension values (5): domain_score, recovery, resilience,
-resistance, status
-
-Total layers available: 82</code></pre>
+Unique wri_dimension values (5): domain_score, recovery, resilience, resistance, status
+Total layers available: 82
+Browse them with wri_layers(); explain one with wri_describe("&lt;id&gt;").</code></pre>
 <p>The object summarizes the 82 available layers grouped by domain,
-dimension, and data type.</p>
+dimension, and data type. The parsed catalog is cached for the session:
+<code>wri_overview(fresh = FALSE)</code> (and the same argument of
+<code><a href="../reference/wri_overview_df.html">wri_overview_df()</a></code> and <code><a href="../reference/layer_info.html">layer_info()</a></code>) re-uses it
+instead of reading the files again.</p>
 </div>
 <div class="section level2">
 <h2 id="getting-the-catalog-as-a-data-frame">Getting the Catalog as a Data Frame<a class="anchor" aria-label="anchor" href="#getting-the-catalog-as-a-data-frame"></a>
@@ -142,7 +151,13 @@ standard R tools:</p>
 overall <code>WRI_score</code> layer. The five WRI dimension values are
 <code>domain_score</code>, <code>recovery</code>,
 <code>resilience</code>, <code>resistance</code>, and
-<code>status</code>.</p>
+<code>status</code>. These columns are the raw STAC properties, quirks
+included: for example, <code>iconic_places</code> and
+<code>iconic_species</code> are the two sub-domains of sense of place,
+and three iconic-species indicators have no dimension.
+<code><a href="../reference/wri_layers.html">wri_layers()</a></code> returns a cleaned table with separate
+<code>domain</code>, <code>subdomain</code>, <code>dimension</code> and
+<code>level</code> columns.</p>
 </div>
 <div class="section level2">
 <h2 id="inspecting-a-single-layer">Inspecting a Single Layer<a class="anchor" aria-label="anchor" href="#inspecting-a-single-layer"></a>
@@ -153,24 +168,42 @@ geographic extent, CRS, and classification properties. Transposing with
 <code><a href="https://rspatial.github.io/terra/reference/transpose.html" class="external-link">t()</a></code> makes it easier to read:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/transpose.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="../reference/layer_info.html">layer_info</a></span><span class="op">(</span><span class="st">"WRI_score"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;            WRI_score</span></span>
-<span><span class="co">#&gt; id         WRI_score</span></span>
-<span><span class="co">#&gt; collection wri_ignitR</span></span>
-<span><span class="co">#&gt; asset_href https://knb.ecoinformatics.org/.../WRI_score.tif</span></span>
-<span><span class="co">#&gt; proj_code  EPSG:5070</span></span>
-<span><span class="co">#&gt; data_type  final_score</span></span>
-<span><span class="co">#&gt; wri_domain unknown</span></span>
-<span><span class="co">#&gt; is_hosted  TRUE</span></span>
-<span><span class="co">#&gt; xmin       -146.2082</span></span>
-<span><span class="co">#&gt; ymin        19.1074</span></span>
-<span><span class="co">#&gt; xmax        173.7109</span></span>
-<span><span class="co">#&gt; ymax         54.8056</span></span></code></pre></div>
+<span><span class="co">#&gt;               [,1]</span></span>
+<span><span class="co">#&gt; id            "WRI_score"</span></span>
+<span><span class="co">#&gt; collection    "wri_ignitR"</span></span>
+<span><span class="co">#&gt; asset_name    "data"</span></span>
+<span><span class="co">#&gt; asset_href    "https://knb.ecoinformatics.org/data/wri-data-processing/cogs/WRI_score.tif"</span></span>
+<span><span class="co">#&gt; asset_type    "image/tiff; application=geotiff; profile=cloud-optimized"</span></span>
+<span><span class="co">#&gt; datetime      "2026-06-05T00:00:00Z"</span></span>
+<span><span class="co">#&gt; proj_code     "EPSG:5070"</span></span>
+<span><span class="co">#&gt; data_type     "final_score"</span></span>
+<span><span class="co">#&gt; wri_domain    "unknown"</span></span>
+<span><span class="co">#&gt; wri_dimension NA</span></span>
+<span><span class="co">#&gt; is_hosted     "TRUE"</span></span>
+<span><span class="co">#&gt; xmin          "-146.2082"</span></span>
+<span><span class="co">#&gt; ymin          "19.1074"</span></span>
+<span><span class="co">#&gt; xmax          "173.7109"</span></span>
+<span><span class="co">#&gt; ymax          "54.8056"</span></span>
+<span><span class="co">#&gt; label         "Wildfire Resilience Index score"</span></span>
+<span><span class="co">#&gt; level         "index"</span></span>
+<span><span class="co">#&gt; units         "score 0–100"</span></span>
+<span><span class="co">#&gt; size_mb       "3488.3"</span></span>
+<span><span class="co">#&gt; description   "The headline Wildfire Resilience Index, 0–100: ..."</span></span></code></pre></div>
 <p>The <code>asset_href</code> field is the direct URL to the hosted COG
 file on KNB. <code><a href="../reference/get_layer.html">get_layer()</a></code> uses this URL to open a virtual
-connection via GDAL; you do not need to use it directly. The
-<code>xmin</code>, <code>ymin</code>, <code>xmax</code>, and
-<code>ymax</code> fields give the layer’s geographic extent in WGS84
-(EPSG:4326).</p>
+connection via GDAL; you do not need to use it directly
+(<code><a href="../reference/wri_vsi_path.html">wri_vsi_path()</a></code> gives the GDAL path for other software).
+Since firex 0.2, <code><a href="../reference/layer_info.html">layer_info()</a></code> also returns the layer’s
+<code>label</code>, <code>level</code>, <code>units</code>,
+<code>size_mb</code> and <code>description</code> from the bundled layer
+dictionary.</p>
+<p>The <code>xmin</code>, <code>ymin</code>, <code>xmax</code>, and
+<code>ymax</code> fields are the STAC item bounding box in WGS84. Treat
+them with care: they are an artefact of reprojecting the EPSG:5070 grid,
+whose Aleutian Islands cross the 180th meridian, and they do not
+describe the data (for example, <code>ymax</code> is 54.8 degrees north
+although the index reaches the Arctic coast of Alaska). firex checks
+areas of interest against the true grid extent in EPSG:5070 instead.</p>
 </div>
 <div class="section level2">
 <h2 id="advanced-querying-stac-items-directly">Advanced: Querying STAC Items Directly<a class="anchor" aria-label="anchor" href="#advanced-querying-stac-items-directly"></a>
@@ -193,9 +226,12 @@ underlying STAC item list by any property value:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">water_resist</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">x</span><span class="op">$</span><span class="va">id</span>, <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "water_resistance_drought_plans"</span></span>
 <span><span class="co">#&gt; [2] "water_resistance_water_treatment"</span></span></code></pre></div>
+<p>Since firex 0.2, a filter value may also be a vector (an item matches
+if its property equals any of the values), e.g.
+<code>query_stac_flexible(items, wri_dimension = c("status", "resistance"))</code>.</p>
 <p>Once users identify a layer ID, they can pass that ID to
-<code><a href="../reference/get_layer.html">get_layer()</a></code> or use an existing spatial object as the area
-of interest.</p>
+<code><a href="../reference/get_layer.html">get_layer()</a></code> or <code><a href="../reference/wri_get.html">wri_get()</a></code> with a place name, a
+bounding box, or an existing spatial object as the area of interest.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Access Wildfire Resilience Index Data • firex</title>
+<title>firex: Access Wildfire Resilience Index Data • firex</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -14,9 +14,11 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Access Wildfire Resilience Index Data">
-<meta name="description" content="Provides access to the Wildfire Resilience Index (WRI) dataset through cloud-hosted data querying. Allows users to query, subset, and retrieve high-resolution geospatial layers measuring wildfire resilience across western U.S. states, British Columbia, and the Yukon. Data are retrieved from the Knowledge Network for Biocomplexity web service at &lt;https://knb.ecoinformatics.org/data/wri-data-processing/cogs/&gt;.">
-<meta property="og:description" content="Provides access to the Wildfire Resilience Index (WRI) dataset through cloud-hosted data querying. Allows users to query, subset, and retrieve high-resolution geospatial layers measuring wildfire resilience across western U.S. states, British Columbia, and the Yukon. Data are retrieved from the Knowledge Network for Biocomplexity web service at &lt;https://knb.ecoinformatics.org/data/wri-data-processing/cogs/&gt;.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="firex: Access Wildfire Resilience Index Data">
+<meta name="description" content="Find, fetch, summarize and map the Wildfire Resilience Index (WRI): 82 layers on a 90 m grid across 12 western US states, British Columbia and Yukon, streamed from KNB.
+">
+<meta property="og:description" content="Find, fetch, summarize and map the Wildfire Resilience Index (WRI): 82 layers on a 90 m grid across 12 western US states, British Columbia and Yukon, streamed from KNB.
+">
 <meta property="og:image" content="https://ignitr-package.github.io/firex/logo.png">
 </head>
 <body>
@@ -27,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="index.html">firex</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,16 +38,25 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="articles/firex.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/discovering-available-layers.html">Discovering Available Layers</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Using firex</h6></li>
+    <li><a class="dropdown-item" href="articles/mapping.html">Mapping the WRI</a></li>
+    <li><a class="dropdown-item" href="articles/place-profiles.html">Report cards for places</a></li>
+    <li><a class="dropdown-item" href="articles/analysis-recipes.html">Analysis recipes</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>firex 0.1 workflows</h6></li>
+    <li><a class="dropdown-item" href="articles/discovering-available-layers.html">Discovering Available Layers</a></li>
     <li><a class="dropdown-item" href="articles/retrieving-layer-bounding-box.html">Retrieving a Layer by Bounding Box</a></li>
     <li><a class="dropdown-item" href="articles/spatial-objects-aoi.html">Using Spatial Objects as Areas of Interest</a></li>
     <li><a class="dropdown-item" href="articles/comparing-layers-across-domains.html">Comparing Layers Across Domains</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -65,37 +76,143 @@
 <a class="anchor" aria-label="anchor" href="#firex-"></a>
 </h1>
 </div>
-<p>Access the Western Wildfire Resilience Index from R without downloading the full dataset.</p>
-<p>firex connects to 82 wildfire resilience raster layers hosted as Cloud-Optimized GeoTIFFs (COGs) on the Knowledge Network for Biocomplexity (KNB). Users can browse the catalog, inspect layer metadata, and retrieve spatial subsets by bounding box or polygon boundary — no local storage of the full archive (~25 GB) required.</p>
+<!-- badges: start -->
+
+<p>Find, fetch, summarize and map the Wildfire Resilience Index from R, without downloading the full dataset.</p>
+<p><img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-west.png" alt="Map of the Wildfire Resilience Index score across the western United States, British Columbia and Yukon" width="100%"></p>
+<p>The <strong>Wildfire Resilience Index (WRI)</strong>, built at NCEAS, scores how well people and nature in the West can resist and recover from wildfire. It covers 12 western US states (AK, AZ, CA, CO, ID, MT, NV, NM, OR, UT, WA, WY), British Columbia and Yukon on a 90 m grid (EPSG:5070). The index combines <strong>8 domains</strong>: air quality, communities, infrastructure, livelihoods, natural habitats, sense of place, species and water. Each domain score is built from status, resistance and recovery dimensions, and each dimension averages its own indicators. There are 82 layers, about 31.7 GB of Cloud-Optimized GeoTIFFs hosted on KNB. <strong>firex</strong> lets you browse those layers and turn place names into areas of interest. It streams only the cells you need, at any resolution, builds report cards for places against West-wide benchmarks, and draws static and interactive maps.</p>
+<p>Domain scores and the WRI score run 0–100. Every other layer runs 0–1. Higher always means more resilient.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
+<p>firex 0.1.0 has been submitted to CRAN. Once it is accepted, that release will install with <code>install.packages("firex")</code>. Version 0.2.0, described here, is on GitHub:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"ignitR-package/firex"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"ignitR-package/firex"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Optional, for interactive maps and the explorer app</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"leaflet"</span>, <span class="st">"shiny"</span>, <span class="st">"bslib"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
+<h2 id="six-verbs">Six verbs<a class="anchor" aria-label="anchor" href="#six-verbs"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ignitr-package.github.io/firex/">firex</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ignitr-package.github.io/firex/">firex</a></span><span class="op">)</span></span></code></pre></div>
+<p><strong><code><a href="reference/wri_layers.html">wri_layers()</a></code>: what’s in the index.</strong> A filterable, searchable table of all layers. It prints grouped by domain.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/wri_layers.html">wri_layers</a></span><span class="op">(</span>domain <span class="op">=</span> <span class="st">"water"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # WRI layers: 8 layers · 899 MB in total</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; Water (8 · 899 MB)</span></span>
+<span><span class="co">#&gt;   water_domain_score                   Domain score                       155 MB</span></span>
+<span><span class="co">#&gt;   water_status                         Status                             132 MB</span></span>
+<span><span class="co">#&gt;   water_resistance                     Resistance                         101 MB</span></span>
+<span><span class="co">#&gt;   water_resilience                     Resilience                         101 MB</span></span>
+<span><span class="co">#&gt;   water_status_surface_water_quantity  Streamflow quantity                111 MB</span></span>
+<span><span class="co">#&gt;   water_status_surface_water_timing    Streamflow timing                  130 MB</span></span>
+<span><span class="co">#&gt;   water_resistance_drought_plans       Drought plans                       70 MB</span></span>
+<span><span class="co">#&gt;   water_resistance_water_treatment     Drinking water systems             100 MB</span></span>
 <span></span>
-<span><span class="co"># Browse all 82 available layers</span></span>
-<span><span class="fu"><a href="reference/wri_overview.html">wri_overview</a></span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Get metadata for a specific layer</span></span>
-<span><span class="fu"><a href="reference/layer_info.html">layer_info</a></span><span class="op">(</span><span class="st">"WRI_score"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Retrieve the WRI composite score for Santa Barbara County, CA</span></span>
-<span><span class="va">wri</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_layer.html">get_layer</a></span><span class="op">(</span><span class="st">"WRI_score"</span>,</span>
-<span>                  aoi     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">120.7</span>, <span class="fl">34.4</span>, <span class="op">-</span><span class="fl">119.4</span>, <span class="fl">35.1</span><span class="op">)</span>,</span>
-<span>                  aoi_crs <span class="op">=</span> <span class="st">"EPSG:4326"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">wri</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">100</span>, <span class="st">"YlOrRd"</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="reference/wri_search.html">wri_search</a></span><span class="op">(</span><span class="st">"asthma"</span><span class="op">)</span>              <span class="co"># keyword search</span></span>
+<span><span class="fu"><a href="reference/wri_describe.html">wri_describe</a></span><span class="op">(</span><span class="st">"water_resistance"</span><span class="op">)</span>  <span class="co"># what it measures, formula, source</span></span>
+<span><span class="fu"><a href="reference/wri_tree.html">wri_tree</a></span><span class="op">(</span><span class="st">"water"</span><span class="op">)</span>                 <span class="co"># the hierarchy as a tree</span></span></code></pre></div>
+<p><strong><code><a href="reference/wri_place.html">wri_place()</a></code>: names to polygons.</strong> States, provinces, counties and cities are bundled, so lookups work offline. Anything else is geocoded with OpenStreetMap.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/wri_place.html">wri_place</a></span><span class="op">(</span><span class="st">"Butte County, CA"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/wri_place.html">wri_place</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Oregon"</span>, <span class="st">"butte co ca"</span>, <span class="st">"BC"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/wri_point.html">wri_point</a></span><span class="op">(</span><span class="op">-</span><span class="fl">121.6</span>, <span class="fl">39.76</span>, buffer_km <span class="op">=</span> <span class="fl">5</span>, name <span class="op">=</span> <span class="st">"Paradise"</span><span class="op">)</span></span></code></pre></div>
+<p><strong><code><a href="reference/wri_get.html">wri_get()</a></code>: fetch layers as one aligned raster.</strong> <code>aoi</code> takes place names, polygons, files or bounding boxes. Polygon AOIs are masked to their boundary.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/wri_get.html">wri_get</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"WRI_score"</span>, <span class="st">"water_domain_score"</span><span class="op">)</span>,</span>
+<span>             aoi <span class="op">=</span> <span class="st">"Butte County, CA"</span><span class="op">)</span>   <span class="co"># native 90 m</span></span>
+<span><span class="va">west</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/wri_get.html">wri_get</a></span><span class="op">(</span><span class="st">"WRI_score"</span>, res <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span>  <span class="co"># the whole West, coarse, in seconds</span></span></code></pre></div>
+<p><strong><code><a href="reference/wri_map.html">wri_map()</a></code>: a finished map in one call.</strong></p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/wri_map.html">wri_map</a></span><span class="op">(</span><span class="st">"WRI_score"</span><span class="op">)</span>                                   <span class="co"># the map above</span></span>
+<span><span class="fu"><a href="reference/wri_map.html">wri_map</a></span><span class="op">(</span><span class="st">"WRI_score"</span>, aoi <span class="op">=</span> <span class="st">"Butte County, CA"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/wri_map.html">wri_map</a></span><span class="op">(</span><span class="st">"water_domain_score"</span>, aoi <span class="op">=</span> <span class="st">"Colorado"</span>, relative <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p><strong><code><a href="reference/wri_profile.html">wri_profile()</a></code>: a report card for a place.</strong> Each domain is shown against the West-wide median.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/wri_profile.html">wri_profile</a></span><span class="op">(</span><span class="st">"Butte County, CA"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; WRI profile · Butte County, CA</span></span>
+<span><span class="co">#&gt; 535,657 cells · at 90 m · scores 0-100 (0-1 dimensions x 100)</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; Domain score       Mean                        West  vs West</span></span>
+<span><span class="co">#&gt;   WRI score        75.3 ███████████████░░░░░   73.2  ▲ +2.1</span></span>
+<span><span class="co">#&gt;   Air quality      77.0 ███████████████░░░░░   75.3  ▲ +1.6</span></span>
+<span><span class="co">#&gt;   Communities      81.7 ████████████████░░░░   74.9  ▲ +6.8</span></span>
+<span><span class="co">#&gt;   Infrastructure   69.6 ██████████████░░░░░░   57.3  ▲ +12.3</span></span>
+<span><span class="co">#&gt;   Livelihoods      75.0 ███████████████░░░░░   79.2  ▼ -4.2</span></span>
+<span><span class="co">#&gt;   Natural habitats 71.4 ██████████████░░░░░░   72.6  ▼ -1.2</span></span>
+<span><span class="co">#&gt;   Sense of place   72.2 ██████████████░░░░░░      —    (mean of sub-domains)</span></span>
+<span><span class="co">#&gt;     Iconic places  53.5 ███████████░░░░░░░░░   84.3  ▼ -30.9</span></span>
+<span><span class="co">#&gt;     Iconic species 72.2 ██████████████░░░░░░   79.1  ▼ -6.9</span></span>
+<span><span class="co">#&gt;   Species          84.3 █████████████████░░░   85.5  ▼ -1.2</span></span>
+<span><span class="co">#&gt;   Water            70.2 ██████████████░░░░░░   58.9  ▲ +11.2</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; Status             Mean                        West  vs West</span></span>
+<span><span class="co">#&gt; ... (status, resistance and resilience sections follow)</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; West = West-wide median; ▲/▼ = at least 0.5 points above/below it.</span></span></code></pre></div>
+<p><code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> on a profile draws it as a chart. <code><a href="reference/wri_compare.html">wri_compare()</a></code> puts several places side by side.</p>
+<p><strong><code><a href="reference/wri_explorer.html">wri_explorer()</a></code>: point and click.</strong> A Shiny app with a map, a place profile and layer descriptions. It needs shiny and leaflet.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/wri_explorer.html">wri_explorer</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/wri_map_interactive.html">wri_map_interactive</a></span><span class="op">(</span><span class="st">"WRI_score"</span>, aoi <span class="op">=</span> <span class="st">"Butte County, CA"</span><span class="op">)</span>  <span class="co"># just the leaflet map</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="core-functions">Core functions<a class="anchor" aria-label="anchor" href="#core-functions"></a>
+<h2 id="gallery">Gallery<a class="anchor" aria-label="anchor" href="#gallery"></a>
+</h2>
+<p>Every figure below was made from live WRI data by <a href="inst/figures/gallery.R"><code>inst/figures/gallery.R</code></a>.</p>
+<table class="table">
+<tr>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-county.png" alt="WRI score map of Butte County, California" width="100%"><br><b>One county at native 90 m</b><br><code>wri_map(“WRI_score”, aoi = “Butte County, CA”)</code>
+</td>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-domains.png" alt="Small-multiple maps of the eight domain scores and the WRI score for Sonoma County" width="100%"><br><b>All domains for one place</b><br><code>wri_map_domains(“Sonoma County, CA”)</code>
+</td>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-relative.png" alt="Diverging map of the water domain score in Colorado relative to the West-wide median" width="100%"><br><b>Above or below the West</b><br><code>wri_map(“water_domain_score”, aoi = “Colorado”, relative = TRUE)</code>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-profile.png" alt="Lollipop chart of Butte County domain scores against West-wide medians" width="100%"><br><b>Place report card</b><br><code>plot(wri_profile(“Butte County, CA”))</code>
+</td>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-scorecard.png" alt="Heatmap of Butte County scores by domain and dimension" width="100%"><br><b>Scorecard: domains × dimensions</b><br><code>wri_plot_scorecard(wri_profile(“Butte County, CA”))</code>
+</td>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-compare.png" alt="Dot plot comparing domain scores of three counties" width="100%"><br><b>Compare places</b><br><code>plot(wri_compare(c(“Butte County, CA”, “Boulder County, CO”, “Missoula County, MT”)))</code>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-bivariate.png" alt="Bivariate map of natural habitat status and resilience in Shasta County" width="100%"><br><b>Two layers at once (bivariate)</b><br><code>wri_map_bivariate(x[[1]], x[[2]])</code>, with <code>x &lt;- wri_get(c(“natural_habitats_status”, “natural_habitats_resilience”), aoi = “Shasta County, CA”, res = 270)</code>
+</td>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-classified.png" alt="Map of Montana WRI score in five classes" width="100%"><br><b>Classified map</b><br><code>wri_map(“WRI_score”, aoi = “Montana”, classify = TRUE)</code>
+</td>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-distribution.png" alt="Histograms of six domain scores in Sonoma County" width="100%"><br><b>Distributions</b><br><code>wri_plot_distribution(d)</code>, with <code>d</code> = six domain scores for Sonoma County at 270 m
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-correlation.png" alt="Correlation heatmap of six domain scores" width="100%"><br><b>How domains move together</b><br><code>plot(wri_correlation(d))</code>
+</td>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-structure.png" alt="Sunburst diagram of the WRI: domains, dimensions and indicators" width="100%"><br><b>The structure of the index</b><br><code><a href="reference/wri_plot_structure.html">wri_plot_structure()</a></code>
+</td>
+<td width="33%" valign="top">
+<img src="https://raw.githubusercontent.com/ignitR-package/firex/main/man/figures/gallery-west.png" alt="WRI score across the West" width="100%"><br><b>The whole West</b><br><code>wri_map(“WRI_score”)</code>
+</td>
+</tr>
+</table>
+</div>
+<div class="section level2">
+<h2 id="function-overview">Function overview<a class="anchor" aria-label="anchor" href="#function-overview"></a>
 </h2>
 <table class="table">
 <colgroup>
@@ -103,68 +220,134 @@
 <col width="50%">
 </colgroup>
 <thead><tr>
-<th>Function</th>
-<th>Description</th>
+<th>Group</th>
+<th>Functions</th>
 </tr></thead>
 <tbody>
 <tr>
-<td><code><a href="reference/wri_overview.html">wri_overview()</a></code></td>
-<td>Print a structured summary of all 82 layers</td>
+<td><strong>Discover</strong></td>
+<td>
+<code><a href="reference/wri_layers.html">wri_layers()</a></code> · <code><a href="reference/wri_search.html">wri_search()</a></code> · <code><a href="reference/wri_describe.html">wri_describe()</a></code> · <code><a href="reference/wri_tree.html">wri_tree()</a></code> · <code><a href="reference/wri_domains.html">wri_domains()</a></code> · <code><a href="reference/wri_children.html">wri_children()</a></code> / <code><a href="reference/wri_children.html">wri_parent()</a></code> · <code><a href="reference/wri_check_availability.html">wri_check_availability()</a></code>
+</td>
 </tr>
 <tr>
-<td><code><a href="reference/wri_overview_df.html">wri_overview_df()</a></code></td>
-<td>Return the catalog as a data frame for filtering</td>
+<td><strong>Places</strong></td>
+<td>
+<code><a href="reference/wri_place.html">wri_place()</a></code> · <code><a href="reference/wri_point.html">wri_point()</a></code> · <code><a href="reference/wri_place_names.html">wri_place_names()</a></code> · <code><a href="reference/wri_boundaries.html">wri_boundaries()</a></code> · <code><a href="reference/wri_study_area.html">wri_study_area()</a></code>
+</td>
 </tr>
 <tr>
-<td><code>layer_info(id)</code></td>
-<td>Retrieve full metadata for a single layer</td>
+<td><strong>Retrieve</strong></td>
+<td>
+<code><a href="reference/wri_get.html">wri_get()</a></code> · <code><a href="reference/get_layer.html">get_layer()</a></code> · <code><a href="reference/wri_get_domain.html">wri_get_domain()</a></code> · <code><a href="reference/wri_download.html">wri_download()</a></code> · <code><a href="reference/wri_vsi_path.html">wri_vsi_path()</a></code> · <code><a href="reference/wri_cache_dir.html">wri_cache_dir()</a></code> / <code><a href="reference/wri_cache_list.html">wri_cache_list()</a></code> / <code><a href="reference/wri_cache_clear.html">wri_cache_clear()</a></code>
+</td>
 </tr>
 <tr>
-<td><code>get_layer(id, aoi, aoi_crs)</code></td>
-<td>Download a spatial subset of a layer</td>
+<td><strong>Analyze</strong></td>
+<td>
+<code><a href="reference/wri_profile.html">wri_profile()</a></code> · <code><a href="reference/wri_compare.html">wri_compare()</a></code> · <code><a href="reference/wri_extract.html">wri_extract()</a></code> · <code><a href="reference/wri_stats.html">wri_stats()</a></code> · <code><a href="reference/wri_benchmarks.html">wri_benchmarks()</a></code> · <code><a href="reference/wri_relative.html">wri_relative()</a></code> · <code><a href="reference/wri_classify.html">wri_classify()</a></code> · <code><a href="reference/wri_hotspots.html">wri_hotspots()</a></code> · <code><a href="reference/wri_correlation.html">wri_correlation()</a></code> · <code><a href="reference/wri_as_df.html">wri_as_df()</a></code>
+</td>
+</tr>
+<tr>
+<td><strong>Visualize</strong></td>
+<td>
+<code><a href="reference/wri_map.html">wri_map()</a></code> · <code><a href="reference/wri_map_grid.html">wri_map_grid()</a></code> · <code><a href="reference/wri_map_domains.html">wri_map_domains()</a></code> · <code><a href="reference/wri_map_bivariate.html">wri_map_bivariate()</a></code> · <code><a href="reference/wri_plot_profile.html">wri_plot_profile()</a></code> · <code><a href="reference/wri_plot_scorecard.html">wri_plot_scorecard()</a></code> · <code><a href="reference/wri_plot_compare.html">wri_plot_compare()</a></code> · <code><a href="reference/wri_plot_distribution.html">wri_plot_distribution()</a></code> · <code><a href="reference/wri_plot_correlation.html">wri_plot_correlation()</a></code> · <code><a href="reference/wri_plot_structure.html">wri_plot_structure()</a></code> · <code><a href="reference/wri_palette.html">wri_palette()</a></code> · <code><a href="reference/theme_wri.html">theme_wri()</a></code> · <code><a href="reference/scale_fill_wri_c.html">scale_fill_wri_c()</a></code> / <code>_d()</code> / <code>_diverging()</code> / <code>_domain()</code> · <code><a href="reference/scale_colour_wri_domain.html">scale_colour_wri_domain()</a></code>
+</td>
+</tr>
+<tr>
+<td><strong>Interactive</strong></td>
+<td>
+<code><a href="reference/wri_map_interactive.html">wri_map_interactive()</a></code> · <code><a href="reference/wri_explorer.html">wri_explorer()</a></code>
+</td>
+</tr>
+<tr>
+<td><strong>Formulas</strong></td>
+<td>
+<code><a href="reference/wri_dimension_score.html">wri_dimension_score()</a></code> · <code><a href="reference/wri_resilience.html">wri_resilience()</a></code> · <code><a href="reference/wri_domain_score.html">wri_domain_score()</a></code> · <code><a href="reference/wri_composite.html">wri_composite()</a></code>
+</td>
+</tr>
+<tr>
+<td><strong>Legacy (0.1)</strong></td>
+<td>
+<code><a href="reference/wri_overview.html">wri_overview()</a></code> · <code><a href="reference/wri_overview_df.html">wri_overview_df()</a></code> · <code><a href="reference/layer_info.html">layer_info()</a></code> · <code><a href="reference/query_stac_flexible.html">query_stac_flexible()</a></code> (still supported, unchanged arguments)</td>
 </tr>
 </tbody>
 </table>
-<p><code><a href="reference/get_layer.html">get_layer()</a></code> accepts numeric bounding boxes, shapefile or GeoJSON file paths, <code>sf</code> objects, <code>SpatVector</code>, <code>SpatRaster</code>, and <code>SpatExtent</code> as <code>aoi</code>. For inputs without an embedded CRS (numeric vectors and <code>SpatExtent</code>), supply <code>aoi_crs</code>.</p>
+<p>Articles: <a href="https://ignitr-package.github.io/firex/articles/firex.html">Get started</a> · <a href="https://ignitr-package.github.io/firex/articles/mapping.html">Mapping the WRI</a> · <a href="https://ignitr-package.github.io/firex/articles/place-profiles.html">Place report cards</a> · <a href="https://ignitr-package.github.io/firex/articles/analysis-recipes.html">Analysis recipes</a></p>
 </div>
 <div class="section level2">
-<h2 id="repository-structure">Repository structure<a class="anchor" aria-label="anchor" href="#repository-structure"></a>
+<h2 id="performance-and-the-overview-caveat">Performance and the overview caveat<a class="anchor" aria-label="anchor" href="#performance-and-the-overview-caveat"></a>
 </h2>
-<pre><code>firex/
-├── R/                    # Package functions
-├── man/                  # Auto-generated documentation (do not edit)
-├── inst/
-│   ├── stac/             # Bundled STAC catalog, collection, and item JSONs
-│   └── demos/            # Demo data and example scripts
-├── tests/testthat/       # Unit tests
-├── DESCRIPTION           # Package metadata and dependencies
-├── NAMESPACE             # Exported functions (auto-generated)
-└── README.md</code></pre>
-<p><code>man/</code> and <code>inst/</code> follow standard R package conventions and are required by the build system. <code>man/</code> is generated by roxygen2 and should not be edited directly.</p>
+<p>Typical timings on a 4-core Intel Mac over a home connection, with nothing cached:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Task</th>
+<th>Time</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Whole-West WRI map, <code>wri_map("WRI_score")</code>
+</td>
+<td>~2.5 s</td>
+</tr>
+<tr>
+<td>County map at 90 m, <code>wri_map("WRI_score", aoi = "Butte County, CA")</code>
+</td>
+<td>~3 s</td>
+</tr>
+<tr>
+<td>9-panel domain grid, <code>wri_map_domains("Sonoma County, CA")</code>
+</td>
+<td>~13 s</td>
+</tr>
+<tr>
+<td>Full place profile (35 layers), <code>wri_profile("Butte County, CA")</code>
+</td>
+<td>~18 s</td>
+</tr>
+</tbody>
+</table>
+<p>Speed comes from reading only the tiles that cover your area. Coarse requests (<code>res = "auto"</code> or <code>res = &lt;metres&gt;</code>) are exact, the mean of the valid native 90 m cells, when they need at most <code>getOption("firex.exact_read_cells", 2e7)</code> native cells (counties, metro areas). Larger reads, such as states and the whole West, use the COGs’ internal overviews for speed. <strong>Those overviews were built with NaN-propagating averaging</strong>, so any missing cell in a 2×2 window blanks the coarser cell:</p>
+<ul>
+<li>For <code>WRI_score</code> and the layers that share its coverage (24 of 82), the loss is limited to coasts, lakes and the study-area edge, and state or whole-West maps take seconds.</li>
+<li>For the other 58 layers coarse overviews are mostly empty. firex knows this from a bundled table (<code>inst/extdata/overview_health.csv</code>) and averages native cells instead, up to <code>getOption("firex.max_read_cells", 2.5e8)</code> (about 30 s for a state). Beyond that it falls back to the finest overview that fits, and <strong>warns</strong> how much coverage is lost.</li>
+</ul>
+<p><code>options(firex.exact_read_cells = Inf)</code> makes every read within the budget exact. The real fix belongs on the data side: rebuild the overviews with NaN-aware averaging (<code>data-raw/rebuild_cog_overviews.sh</code> in the GitHub repository).</p>
+<p>Other knobs: <code>options(firex.max_cells = 4e6)</code> caps the cells <code>res = "auto"</code> returns. <code>cache = TRUE</code> (or <code>options(firex.cache = TRUE)</code>) re-uses results across sessions. <code><a href="reference/wri_download.html">wri_download()</a></code> saves whole files for offline work.</p>
 </div>
 <div class="section level2">
-<h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
+<h2 id="data-and-credits">Data and credits<a class="anchor" aria-label="anchor" href="#data-and-credits"></a>
 </h2>
-<p>The WWRI dataset is produced by NCEAS and funded by the Gordon and Betty Moore Foundation. The COG archive is hosted on KNB at <a href="https://knb.ecoinformatics.org/data/wri-data-processing/cogs/" class="external-link uri">https://knb.ecoinformatics.org/data/wri-data-processing/cogs/</a>. A persistent DOI will be assigned following formal publication of the underlying dataset.</p>
-<p>For dataset documentation, methodology, and an interactive dashboard, visit the official <a href="https://www.wildfireindex.org/" class="external-link">Western Wildfire Resilience Index</a> site.</p>
+<ul>
+<li>The Wildfire Resilience Index is produced by the <a href="https://www.nceas.ucsb.edu/" class="external-link">National Center for Ecological Analysis and Synthesis (NCEAS)</a> and funded by the Gordon and Betty Moore Foundation. For methods and the official dashboard, see <a href="https://www.wildfireindex.org/" class="external-link">wildfireindex.org</a>.</li>
+<li>The COGs are hosted on the <a href="https://knb.ecoinformatics.org/data/wri-data-processing/cogs/" class="external-link">Knowledge Network for Biocomplexity (KNB)</a>. The data will get a persistent DOI when the dataset is formally published.</li>
+<li>Bundled boundaries: US Census Bureau cartographic boundary files (2023, 1:20m) and Natural Earth (10m admin-1 and populated places), both in the public domain. See <a href="inst/extdata/README-boundaries.html"><code>inst/extdata/README-boundaries.md</code></a>.</li>
+<li>Optional geocoding in <code><a href="reference/wri_place.html">wri_place()</a></code> uses <a href="https://nominatim.openstreetmap.org/" class="external-link">OpenStreetMap Nominatim</a>. Geocoded shapes are © OpenStreetMap contributors (ODbL). firex sends at most 1 request per second with a User-Agent that identifies firex. Use <code>geocode = FALSE</code> to stay offline.</li>
+<li>Basemaps in interactive maps default to Esri World Gray Canvas (attribution is shown on the map).</li>
+</ul>
 </div>
 <div class="section level2">
-<h2 id="tests">Tests<a class="anchor" aria-label="anchor" href="#tests"></a>
+<h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
-<!-- badges: start -->
-
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"firex"</span><span class="op">)</span></span></code></pre></div>
+<p>Please also cite the Wildfire Resilience Index itself (see <a href="https://www.wildfireindex.org/" class="external-link">wildfireindex.org</a>).</p>
 </div>
 <div class="section level2">
 <h2 id="authors">Authors<a class="anchor" aria-label="anchor" href="#authors"></a>
 </h2>
 <p>Ixel Medrano, Emily Miller, Hylaea Miller, Kaiju Morquecho<br>
 Bren School of Environmental Science and Management, UC Santa Barbara</p>
-<p><strong>Client:</strong> Dr. Caitlin Fong (NCEAS)<br><strong>Faculty Advisors:</strong> Dr. Max Czapanskiy<br><strong>Capstone Instructor:</strong> Dr. Carmen Galaz-García</p>
+<p><strong>Maintainer:</strong> Carlo Broderick<br><strong>Client:</strong> Dr. Caitlin Fong (NCEAS)<br><strong>Faculty Advisor:</strong> Dr. Max Czapanskiy<br><strong>Capstone Instructor:</strong> Dr. Carmen Galaz-García</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
-<p>MIT</p>
+<p>MIT © firex authors. See <a href="https://github.com/ignitR-package/firex/blob/main/LICENSE.md" class="external-link">LICENSE.md</a>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

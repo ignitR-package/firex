@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">firex</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,16 +33,25 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/firex.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/discovering-available-layers.html">Discovering Available Layers</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Using firex</h6></li>
+    <li><a class="dropdown-item" href="../articles/mapping.html">Mapping the WRI</a></li>
+    <li><a class="dropdown-item" href="../articles/place-profiles.html">Report cards for places</a></li>
+    <li><a class="dropdown-item" href="../articles/analysis-recipes.html">Analysis recipes</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>firex 0.1 workflows</h6></li>
+    <li><a class="dropdown-item" href="../articles/discovering-available-layers.html">Discovering Available Layers</a></li>
     <li><a class="dropdown-item" href="../articles/retrieving-layer-bounding-box.html">Retrieving a Layer by Bounding Box</a></li>
     <li><a class="dropdown-item" href="../articles/spatial-objects-aoi.html">Using Spatial Objects as Areas of Interest</a></li>
     <li><a class="dropdown-item" href="../articles/comparing-layers-across-domains.html">Comparing Layers Across Domains</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -90,7 +99,10 @@ argument, and for numeric bounding boxes an explicit
 <code>aoi_crs</code>. Supply the bounding box as
 <code>c(xmin, ymin, xmax, ymax)</code>. The function checks overlap
 against the layer extent and returns a terra raster in the COG native
-projection.</p>
+projection (EPSG:5070, 90 m cells). Since firex 0.2, <code>aoi</code>
+can also be a place name such as
+<code>"Santa Barbara County, CA"</code>, and <code>res</code> asks for
+coarser cells (see <code><a href="../reference/get_layer.html">?get_layer</a></code>).</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Santa Barbara County, CA in WGS84</span></span>
 <span><span class="va">sb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">120.7</span>, <span class="fl">34.4</span>, <span class="op">-</span><span class="fl">119.4</span>, <span class="fl">35.1</span><span class="op">)</span></span>
@@ -98,10 +110,14 @@ projection.</p>
 <span><span class="va">wri</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_layer.html">get_layer</a></span><span class="op">(</span><span class="st">"WRI_score"</span>, aoi <span class="op">=</span> <span class="va">sb</span>, aoi_crs <span class="op">=</span> <span class="st">"EPSG:4326"</span><span class="op">)</span></span>
 <span><span class="va">wri</span></span>
 <span><span class="co">#&gt; class       : SpatRaster</span></span>
-<span><span class="co">#&gt; dimensions  : 482, 756, 1  (nrow, ncol, nlyr)</span></span>
+<span><span class="co">#&gt; size        : 1171, 1489, 1  (nrow, ncol, nlyr)</span></span>
 <span><span class="co">#&gt; resolution  : 90, 90  (x, y)</span></span>
+<span><span class="co">#&gt; extent      : -2228010, -2094000, 1521152, 1626542  (xmin, xmax, ymin, ymax)</span></span>
 <span><span class="co">#&gt; coord. ref. : NAD83 / Conus Albers (EPSG:5070)</span></span>
-<span><span class="co">#&gt; name        : WRI_score</span></span></code></pre></div>
+<span><span class="co">#&gt; source(s)   : memory</span></span>
+<span><span class="co">#&gt; name        : WRI_score</span></span>
+<span><span class="co">#&gt; min value   :  66.43679</span></span>
+<span><span class="co">#&gt; max value   : 83.953781</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="plotting-the-result">Plotting the Result<a class="anchor" aria-label="anchor" href="#plotting-the-result"></a>
@@ -112,6 +128,9 @@ projection.</p>
 <span>  main <span class="op">=</span> <span class="st">"WRI Score -- Santa Barbara County"</span>,</span>
 <span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">100</span>, <span class="st">"YlOrRd"</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
+<p>For a finished map with a legend, state lines and a caption, use
+<code>wri_map(wri)</code> (see
+<code><a href="../articles/mapping.html">vignette("mapping", package = "firex")</a></code>).</p>
 <div class="figure">
 <img src="fig4_wri_score_bbox.png" class="r-plt" alt="Figure 4. WRI score for a bounding box over Santa Barbara County, CA, returned by get_layer(). Darker red values indicate higher WRI score values." width="100%"><p class="caption">
 Figure 4. WRI score for a bounding box over Santa Barbara County, CA,
@@ -127,10 +146,10 @@ values.
 <code>SpatRaster</code>, the full terra ecosystem is immediately
 available for analysis:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Summary statistics</span></span>
+<code class="sourceCode R"><span><span class="co"># Summary statistics (the WRI score runs 0-100; higher = more resilient)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/global.html" class="external-link">global</a></span><span class="op">(</span><span class="va">wri</span>, fun <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"sd"</span>, <span class="st">"min"</span>, <span class="st">"max"</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    mean    sd  min   max</span></span>
-<span><span class="co">#&gt;   0.531 0.112 0.18 0.894</span></span>
+<span><span class="co">#&gt;               mean       sd      min      max</span></span>
+<span><span class="co">#&gt; WRI_score 75.34346 2.160591 66.43679 83.95378</span></span>
 <span></span>
 <span><span class="co"># Write to a temporary location as a GeoTIFF</span></span>
 <span><span class="va">output_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"wri_score_sb.tif"</span><span class="op">)</span></span>
@@ -153,10 +172,20 @@ are all equivalent:</p>
 <div class="section level2">
 <h2 id="retrieving-multiple-layers-for-the-same-area">Retrieving Multiple Layers for the Same Area<a class="anchor" aria-label="anchor" href="#retrieving-multiple-layers-for-the-same-area"></a>
 </h2>
-<p>Use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply()</a></code> to iterate over a vector of layer IDs. All
-layers share the same extent and resolution once retrieved, so the
-results can be stacked directly with <code><a href="https://rspatial.github.io/terra/reference/c.html" class="external-link">terra::c()</a></code>:</p>
+<p>Since firex 0.2, <code><a href="../reference/wri_get.html">wri_get()</a></code> fetches several layers in one
+call and returns them as one aligned, multi-layer raster named by layer
+id:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">water</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wri_get.html">wri_get</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"water_domain_score"</span>, <span class="st">"water_status"</span>, <span class="st">"water_resistance"</span>, <span class="st">"water_resilience"</span><span class="op">)</span>,</span>
+<span>  aoi <span class="op">=</span> <span class="va">sb</span>,</span>
+<span>  aoi_crs <span class="op">=</span> <span class="st">"EPSG:4326"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>The 0.1 approach still works: use <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply()</a></code> to iterate
+over a vector of layer IDs. All layers share the same extent and
+resolution once retrieved, so the results can be stacked directly with
+<code><a href="https://rspatial.github.io/terra/reference/c.html" class="external-link">terra::c()</a></code>:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">water_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/wri_overview_df.html">wri_overview_df</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  <span class="va">wri_domain</span> <span class="op">==</span> <span class="st">"water"</span> <span class="op">&amp;</span> <span class="va">data_type</span> <span class="op">==</span> <span class="st">"aggregate"</span></span>
@@ -180,17 +209,19 @@ results can be stacked directly with <code><a href="https://rspatial.github.io/t
 <p>If the bounding box extends partly outside the COG coverage area,
 <code><a href="../reference/get_layer.html">get_layer()</a></code> returns the overlapping portion and issues a
 warning naming the sides that overflowed:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">wri_big</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_layer.html">get_layer</a></span><span class="op">(</span></span>
 <span>  <span class="st">"WRI_score"</span>,</span>
 <span>  aoi <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">130</span>, <span class="fl">30</span>, <span class="op">-</span><span class="fl">55</span>, <span class="fl">55</span><span class="op">)</span>,</span>
-<span>  aoi_crs <span class="op">=</span> <span class="st">"EPSG:4326"</span></span>
+<span>  aoi_crs <span class="op">=</span> <span class="st">"EPSG:4326"</span>,</span>
+<span>  res <span class="op">=</span> <span class="st">"auto"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Requested bbox extends outside the layer extent to the east.</span></span></code></pre></div>
+<span><span class="co">#&gt; Warning: Requested bbox extends outside the layer extent to the south</span></span>
+<span><span class="co">#&gt; (bottom), east (right).</span></span></code></pre></div>
 <p>If the bounding box falls entirely outside the covered area, the
 function stops with an informative error before making any network
 request:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/get_layer.html">get_layer</a></span><span class="op">(</span></span>
 <span>    <span class="st">"WRI_score"</span>,</span>
@@ -199,9 +230,16 @@ request:</p>
 <span>  <span class="op">)</span>,</span>
 <span>  error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Error: "</span>, <span class="fu"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">conditionMessage</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Error: Requested bbox does not overlap the layer extent.</span></span></code></pre></div>
+<span><span class="co">#&gt; Error: Requested bbox does not overlap the layer extent. The WRI covers</span></span>
+<span><span class="co">#&gt; 12 western US states (including Alaska), British Columbia and Yukon;</span></span>
+<span><span class="co">#&gt; check the AOI coordinates and `aoi_crs`.</span></span></code></pre></div>
+<p>The check uses the true extent of the WRI grid in EPSG:5070. (firex
+0.1 compared against the STAC item bounding box, which is unreliable, so
+some areas in Alaska, Yukon and northern British Columbia were wrongly
+reported as outside the data.)</p>
 <p>Use a polygon boundary in place of a rectangular bounding box when
-you already have a study area saved as a spatial object or file.</p>
+you already have a study area saved as a spatial object or file; see
+<code><a href="../articles/spatial-objects-aoi.html">vignette("spatial-objects-aoi", package = "firex")</a></code>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -10,10 +10,10 @@ For spatial objects,
 [`get_layer()`](https://ignitr-package.github.io/firex/reference/get_layer.md)
 reads the object’s coordinate reference system, derives its extent, and
 retrieves the overlapping COG tiles. The returned raster is cropped to
-the area-of-interest extent. It is not masked to the exact polygon
-boundary. Users who need exact polygon clipping can apply
-[`terra::mask()`](https://rspatial.github.io/terra/reference/mask.html)
-after retrieval.
+the area-of-interest extent and, **since firex 0.2, masked to the
+polygon boundary by default** (`mask = TRUE`): cells outside the polygon
+are `NA`. Use `mask = FALSE` for the firex 0.1 behaviour (extent only).
+Bounding boxes, rasters and points are only cropped.
 
 ## Setup
 
@@ -30,7 +30,15 @@ library(sf)
 accepts several area-of-interest input types, including numeric bounding
 boxes, spatial files, sf objects, and terra objects. Inputs without
 stored coordinate reference system information, such as numeric bounding
-boxes and `SpatExtent` objects, require `aoi_crs`.
+boxes and `SpatExtent` objects, require `aoi_crs`. Since firex 0.2 it
+also accepts place names, which are resolved with
+[`wri_place()`](https://ignitr-package.github.io/firex/reference/wri_place.md)
+from bundled state, province and county boundaries:
+
+``` r
+
+butte <- get_layer("WRI_score", aoi = "Butte County, CA")
+```
 
 ## Example: Shapefile Path
 
@@ -49,14 +57,29 @@ wri_eaton <- get_layer("WRI_score", aoi = shp)
 
 wri_eaton
 #> class       : SpatRaster
-#> dimensions  : 193, 256, 1  (nrow, ncol, nlyr)
+#> size        : 99, 145, 1  (nrow, ncol, nlyr)
 #> resolution  : 90, 90  (x, y)
+#> extent      : -2008770, -1995720, 1466612, 1475522  (xmin, xmax, ymin, ymax)
 #> coord. ref. : NAD83 / Conus Albers (EPSG:5070)
+#> name        : WRI_score
 ```
 
-The returned raster covers the extent of the Eaton Fire perimeter. This
-avoids manually entering coordinates while keeping the result compatible
-with terra workflows.
+The returned raster covers the extent of the Eaton Fire perimeter, with
+cells outside the perimeter set to `NA`. This avoids manually entering
+coordinates while keeping the result compatible with terra workflows.
+Compare the number of cells with data, masked and unmasked:
+
+``` r
+
+terra::global(wri_eaton, "notNA")
+#>           notNA
+#> WRI_score  7031
+
+wri_eaton_box <- get_layer("WRI_score", aoi = shp, mask = FALSE)
+terra::global(wri_eaton_box, "notNA")
+#>           notNA
+#> WRI_score 14355
+```
 
 ## Example: sf Object
 
@@ -94,15 +117,16 @@ wri_ext <- get_layer(
 )
 ```
 
-![Figure 5. Polygon-based area-of-interest input. Left: the Eaton Fire
-perimeter and the bounding extent derived from that geometry. Right:
-get_layer() retrieves the WRI_score raster over that extent, with the
-original perimeter overlaid for context.](fig5_spatial_aoi_extent.png)
+![Figure 5. Polygon-based area-of-interest input: the Eaton Fire
+perimeter. Left: get_layer(..., mask = FALSE) returns every cell of the
+perimeter's bounding box (the firex 0.1 behaviour). Right: the default
+since firex 0.2, mask = TRUE, sets cells outside the perimeter to
+NA.](fig5_spatial_aoi_extent.png)
 
-Figure 5. Polygon-based area-of-interest input. Left: the Eaton Fire
-perimeter and the bounding extent derived from that geometry. Right:
-get_layer() retrieves the WRI_score raster over that extent, with the
-original perimeter overlaid for context.
+Figure 5. Polygon-based area-of-interest input: the Eaton Fire
+perimeter. Left: get_layer(…, mask = FALSE) returns every cell of the
+perimeter’s bounding box (the firex 0.1 behaviour). Right: the default
+since firex 0.2, mask = TRUE, sets cells outside the perimeter to NA.
 
 The figure is generated from the reproducible script
 `inst/figures/fig5_bbox_vs_polygon.R`.

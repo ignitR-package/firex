@@ -7,15 +7,19 @@
 query_stac_flexible(items, ...)
 }
 \arguments{
-\item{items}{List of STAC items}
+\item{items}{List of STAC items, e.g. `wri_overview()$data$items` or the
+`features` of a STAC API search result.}
 
-\item{...}{Named property-value pairs to filter by}
+\item{...}{Named property-value pairs to filter by, e.g.
+`wri_domain = "water"` or `wri_dimension = c("status", "resistance")`.}
 }
 \value{
-Filtered list of items
+The filtered list of items (same structure as `items`).
 }
 \description{
-Query STAC items flexibly by any property
+Keeps the STAC items whose `properties` match every filter. A filter value
+may be a vector, in which case an item matches if its property equals any
+of the values. For a friendlier, labelled interface see [wri_layers()].
 }
 \examples{
 items <- list(
@@ -23,4 +27,13 @@ items <- list(
   list(properties = list(wri_domain = "land", data_type = "status"))
 )
 query_stac_flexible(items, wri_domain = "water", data_type = "status")
+query_stac_flexible(items, wri_domain = c("water", "land"))
 }
+\seealso{
+Other legacy:
+\code{\link[=layer_info]{layer_info()}},
+\code{\link[=print.wri_overview]{print.wri_overview()}},
+\code{\link[=wri_overview]{wri_overview()}},
+\code{\link[=wri_overview_df]{wri_overview_df()}}
+}
+\concept{legacy}

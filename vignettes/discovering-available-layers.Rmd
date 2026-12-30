@@ -12,7 +12,11 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
 
 This vignette shows how to inspect the Wildfire Resilience Index (WRI)
-catalog before downloading data. Users start by listing available layers,
+catalog with the original firex 0.1 functions, which still work unchanged.
+Since firex 0.2, `wri_layers()`, `wri_search()` and `wri_describe()` offer a
+friendlier, labelled view of the same catalog; see
+`vignette("firex", package = "firex")`. The rest of this vignette shows how
+to inspect the catalog before downloading data. Users start by listing available layers,
 then narrow the catalog to the layer ID they need. Catalog browsing reads
 the local STAC index bundled with the package, so this step does not
 require a large data download.
@@ -38,26 +42,20 @@ wri_overview()
 ```text
 WRI DATA SUMMARY
 -------------------
-Read at:      2026-05-11 16:07:50
-
-Layer ID Naming Convention: wri_domain + wri_dimension + data_type
-
+Read at: 2026-12-09 16:39:24
+Layer ID naming convention: <domain>_<dimension>[_<indicator>]
 Collections (1): wri_ignitR
-
-Unique wri_domain values (11): air_quality, communities, iconic_places,
-iconic_species, infrastructure, livelihoods, natural_habitats,
-sense_of_place, species, unknown, water
-
+Unique wri_domain values (11): air_quality, communities, iconic_places, iconic_species, infrastructure, livelihoods, natural_habitats, sense_of_place, species, unknown, water
 Unique data_type values (3): aggregate, final_score, indicator
-
-Unique wri_dimension values (5): domain_score, recovery, resilience,
-resistance, status
-
+Unique wri_dimension values (5): domain_score, recovery, resilience, resistance, status
 Total layers available: 82
+Browse them with wri_layers(); explain one with wri_describe("<id>").
 ```
 
 The object summarizes the 82 available layers grouped by domain,
-dimension, and data type.
+dimension, and data type. The parsed catalog is cached for the session:
+`wri_overview(fresh = FALSE)` (and the same argument of `wri_overview_df()`
+and `layer_info()`) re-uses it instead of reading the files again.
 
 ## Getting the Catalog as a Data Frame
 
@@ -87,7 +85,11 @@ The ten named WRI domains are `air_quality`, `communities`,
 `natural_habitats`, `sense_of_place`, `species`, and `water`. The
 `unknown` domain is used for the overall `WRI_score` layer. The five
 WRI dimension values are `domain_score`, `recovery`, `resilience`,
-`resistance`, and `status`.
+`resistance`, and `status`. These columns are the raw STAC properties,
+quirks included: for example, `iconic_places` and `iconic_species` are the
+two sub-domains of sense of place, and three iconic-species indicators have
+no dimension. `wri_layers()` returns a cleaned table with separate `domain`,
+`subdomain`, `dimension` and `level` columns.
 
 ## Inspecting a Single Layer
 
@@ -98,24 +100,42 @@ to read:
 
 ```{r}
 t(layer_info("WRI_score"))
-#>            WRI_score
-#> id         WRI_score
-#> collection wri_ignitR
-#> asset_href https://knb.ecoinformatics.org/.../WRI_score.tif
-#> proj_code  EPSG:5070
-#> data_type  final_score
-#> wri_domain unknown
-#> is_hosted  TRUE
-#> xmin       -146.2082
-#> ymin        19.1074
-#> xmax        173.7109
-#> ymax         54.8056
+#>               [,1]
+#> id            "WRI_score"
+#> collection    "wri_ignitR"
+#> asset_name    "data"
+#> asset_href    "https://knb.ecoinformatics.org/data/wri-data-processing/cogs/WRI_score.tif"
+#> asset_type    "image/tiff; application=geotiff; profile=cloud-optimized"
+#> datetime      "2026-06-05T00:00:00Z"
+#> proj_code     "EPSG:5070"
+#> data_type     "final_score"
+#> wri_domain    "unknown"
+#> wri_dimension NA
+#> is_hosted     "TRUE"
+#> xmin          "-146.2082"
+#> ymin          "19.1074"
+#> xmax          "173.7109"
+#> ymax          "54.8056"
+#> label         "Wildfire Resilience Index score"
+#> level         "index"
+#> units         "score 0–100"
+#> size_mb       "3488.3"
+#> description   "The headline Wildfire Resilience Index, 0–100: ..."
 ```
 
 The `asset_href` field is the direct URL to the hosted COG file on KNB.
 `get_layer()` uses this URL to open a virtual connection via GDAL; you
-do not need to use it directly. The `xmin`, `ymin`, `xmax`, and `ymax`
-fields give the layer's geographic extent in WGS84 (EPSG:4326).
+do not need to use it directly (`wri_vsi_path()` gives the GDAL path for
+other software). Since firex 0.2, `layer_info()` also returns the layer's
+`label`, `level`, `units`, `size_mb` and `description` from the bundled
+layer dictionary.
+
+The `xmin`, `ymin`, `xmax`, and `ymax` fields are the STAC item bounding
+box in WGS84. Treat them with care: they are an artefact of reprojecting
+the EPSG:5070 grid, whose Aleutian Islands cross the 180th meridian, and
+they do not describe the data (for example, `ymax` is 54.8 degrees north
+although the index reaches the Arctic coast of Alaska). firex checks
+areas of interest against the true grid extent in EPSG:5070 instead.
 
 ## Advanced: Querying STAC Items Directly
 
@@ -140,5 +160,10 @@ vapply(water_resist, function(x) x$id, character(1))
 #> [2] "water_resistance_water_treatment"
 ```
 
-Once users identify a layer ID, they can pass that ID to `get_layer()`
-or use an existing spatial object as the area of interest.
+Since firex 0.2, a filter value may also be a vector (an item matches if
+its property equals any of the values), e.g.
+`query_stac_flexible(items, wri_dimension = c("status", "resistance"))`.
+
+Once users identify a layer ID, they can pass that ID to `get_layer()` or
+`wri_get()` with a place name, a bounding box, or an existing spatial
+object as the area of interest.

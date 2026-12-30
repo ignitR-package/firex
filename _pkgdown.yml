@@ -2,11 +2,115 @@ url: https://ignitr-package.github.io/firex/
 template:
   bootstrap: 5
 
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+home:
+  title: "firex: Access Wildfire Resilience Index Data"
+  description: >
+    Find, fetch, summarize and map the Wildfire Resilience Index (WRI):
+    82 layers on a 90 m grid across 12 western US states, British Columbia
+    and Yukon, streamed from KNB.
+
 articles:
-- title: Vignettes
-  navbar: ~
+- title: Using firex
+  navbar: Using firex
+  desc: Maps, report cards and analysis with the 0.2 toolkit.
+  contents:
+  - mapping
+  - place-profiles
+  - analysis-recipes
+- title: firex 0.1 workflows
+  navbar: firex 0.1 workflows
+  desc: The original catalog and retrieval functions, which still work.
   contents:
   - discovering-available-layers
   - retrieving-layer-bounding-box
   - spatial-objects-aoi
   - comparing-layers-across-domains
+
+reference:
+- title: Discover
+  desc: What is in the index, and how it fits together.
+  contents:
+  - wri_layers
+  - print.wri_layers
+  - wri_search
+  - wri_describe
+  - wri_tree
+  - wri_domains
+  - wri_children
+  - wri_check_availability
+- title: Places
+  desc: Turn place names or coordinates into areas of interest (bundled boundaries, optional geocoding).
+  contents:
+  - wri_place
+  - wri_point
+  - wri_place_names
+  - wri_boundaries
+  - wri_study_area
+- title: Retrieve
+  desc: Stream layers from KNB at any resolution, cache them, or download whole files.
+  contents:
+  - wri_get
+  - get_layer
+  - wri_get_domain
+  - wri_download
+  - wri_vsi_path
+  - wri_cache_dir
+  - wri_cache_list
+  - wri_cache_clear
+- title: Analyze
+  desc: Report cards, place summaries, statistics and West-wide benchmarks.
+  contents:
+  - wri_profile
+  - wri_compare
+  - wri_extract
+  - wri_stats
+  - wri_benchmarks
+  - wri_relative
+  - wri_classify
+  - wri_hotspots
+  - wri_correlation
+  - wri_as_df
+- title: Visualize
+  desc: Publication-ready static maps and charts (ggplot2), palettes and theme.
+  contents:
+  - wri_map
+  - wri_map_grid
+  - wri_map_domains
+  - wri_map_bivariate
+  - wri_plot_profile
+  - wri_plot_scorecard
+  - wri_plot_compare
+  - wri_plot_distribution
+  - wri_plot_correlation
+  - wri_plot_structure
+  - wri_palette
+  - theme_wri
+  - scale_fill_wri_c
+  - scale_fill_wri_d
+  - scale_fill_wri_diverging
+  - scale_colour_wri_domain
+- title: Interactive
+  desc: Leaflet maps and the point-and-click explorer app.
+  contents:
+  - wri_map_interactive
+  - wri_explorer
+- title: Formulas
+  desc: The published WRI formulas, for rebuilding scores and what-if scenarios.
+  contents:
+  - wri_dimension_score
+  - wri_resilience
+  - wri_domain_score
+  - wri_composite
+- title: Legacy 0.1 API
+  desc: The original STAC catalog functions, kept with unchanged arguments.
+  contents:
+  - wri_overview
+  - print.wri_overview
+  - wri_overview_df
+  - layer_info
+  - query_stac_flexible

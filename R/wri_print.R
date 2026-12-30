@@ -4,55 +4,50 @@
 
 #' Print a WRI overview summary
 #'
-#' Prints a compact summary of collections and layer metadata for a
+#' Prints a compact summary of the collections and layer metadata in a
 #' `wri_overview` object.
 #'
 #' @param x A `wri_overview` object.
 #' @param ... Additional arguments passed to the S3 method. Currently unused.
 #'
-#' @return Called for its side effect of printing a summary.
+#' @return `x`, invisibly (called for its side effect of printing).
+#'
+#' @examples
+#' print(wri_overview(fresh = FALSE))
+#'
+#' @family legacy
 #' @export
 print.wri_overview <- function(x, ...) {
+  values <- function(v) sort(unique(unname(unlist(v %||% character()))))
+  line <- function(name, v) {
+    cat(name, " (", length(v), "): ", paste(v, collapse = ", "), "\n", sep = "")
+  }
 
   cat("WRI DATA SUMMARY\n")
   cat("-------------------\n")
-
   if (!is.null(x$built_at)) {
-    cat("Read at:      ", format(x$built_at), "\n", sep = "", "\n")
+    cat("Read at: ", format(x$built_at), "\n", sep = "")
   }
 
   cols <- x$data$collections
   if (is.null(cols) || length(cols) == 0) {
-    cat("\nCollections: 0\n")
+    cat("Collections: 0\n")
     return(invisible(x))
   }
 
-  cat("Layer ID Naming Convention: wri_domain + wri_dimension + data_type", "\n")
+  cat("Layer ID naming convention: <domain>_<dimension>[_<indicator>]\n")
+  line("Collections", names(cols))
 
-  collection_ids <- names(cols)
-  cat("\nCollections (", length(collection_ids), "): ",
-      paste(collection_ids, collapse = ", "), "\n", sep = "", "\n")
-
-  col_obj <- cols[[1]]$collection
-  sums <- col_obj$summaries
-
+  sums <- cols[[1]]$collection$summaries
   if (is.null(sums)) {
-    cat("\nNo collection summaries found.\n")
+    cat("No collection summaries found.\n")
     return(invisible(x))
   }
 
-  data_type_vals <- sort(unique(unname(unlist(sums$data_type %||% character()))))
-  domain_vals    <- sort(unique(unname(unlist(sums$wri_domain %||% character()))))
-  dim_vals       <- sort(unique(unname(unlist(sums$wri_dimension %||% character()))))
-
-  cat("Unique wri_domain values (", length(domain_vals), "): ",
-      paste(domain_vals, collapse = ", "), "\n", sep = "", "\n")
-  cat("Unique data_type values (", length(data_type_vals), "): ",
-      paste(data_type_vals, collapse = ", "), "\n", sep = "", "\n")
-  cat("Unique wri_dimension values (", length(dim_vals), "): ",
-      paste(dim_vals, collapse = ", "), "\n", sep = "", "\n")
-
-  item_ids <- names(x$data$items)
-  cat("Total layers available: ", length(item_ids), "\n", sep = "")
-
+  line("Unique wri_domain values", values(sums$wri_domain))
+  line("Unique data_type values", values(sums$data_type))
+  line("Unique wri_dimension values", values(sums$wri_dimension))
+  cat("Total layers available: ", length(x$data$items), "\n", sep = "")
+  cat("Browse them with wri_layers(); explain one with wri_describe(\"<id>\").\n")
+  invisible(x)
 }

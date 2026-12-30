@@ -7,11 +7,11 @@
 check_extent_overlap(bbox, layer_bbox)
 }
 \arguments{
-\item{bbox}{Numeric vector in the form \code{c(xmin, ymin, xmax, ymax)}
-in EPSG:4326.}
+\item{bbox}{Numeric vector in the form \code{c(xmin, ymin, xmax, ymax)}.}
 
 \item{layer_bbox}{Numeric vector in the form
-\code{c(xmin, ymin, xmax, ymax)} describing the layer extent in EPSG:4326.}
+\code{c(xmin, ymin, xmax, ymax)} describing the layer extent in the same
+CRS as \code{bbox}.}
 }
 \value{
 A length-1 logical. Returns \code{TRUE} when \code{bbox} is fully
@@ -21,7 +21,9 @@ A length-1 logical. Returns \code{TRUE} when \code{bbox} is fully
 }
 \description{
 Checks whether a requested bounding box is fully contained within the
-extent of a layer bounding box.
+extent of a layer bounding box. Both boxes must be in the same CRS. firex
+checks WRI layers against the true grid extent in EPSG:5070 (the STAC item
+bbox in lon/lat is unreliable because the grid crosses the antimeridian).
 }
 \details{
 Overlap outcomes:

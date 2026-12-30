@@ -7,14 +7,32 @@
 layer_info(layer_id, fresh = TRUE)
 }
 \arguments{
-\item{layer_id}{Character. The layer/item id to look up, e.g. `"WRI_score"`.}
+\item{layer_id}{Character. The layer/item id to look up, e.g.
+`"WRI_score"`. See [wri_layers()] for all ids.}
 
-\item{fresh}{Logical. If TRUE (default), rebuilds the catalog from disk.
-If FALSE, not implemented yet.}
+\item{fresh}{Logical. If `TRUE` (default), re-reads the catalog from disk.
+If `FALSE`, reuses the catalog cached in this session.}
 }
 \value{
-A one-row data frame containing metadata for the requested layer.
+A data frame with one row per asset of the layer (one row for
+  every hosted layer today): the STAC columns of [wri_overview_df()]
+  followed by `label`, `level`, `units`, `size_mb` and `description`.
 }
 \description{
-Returns metadata for a single layer from the WRI STAC catalog.
+Returns the STAC metadata row(s) for a single layer, plus its
+human-readable label, level, units, size and description from the firex
+layer dictionary. For a printed explanation use [wri_describe()].
 }
+\examples{
+layer_info("WRI_score", fresh = FALSE)
+layer_info("water_status", fresh = FALSE)$label
+
+}
+\seealso{
+Other legacy:
+\code{\link[=print.wri_overview]{print.wri_overview()}},
+\code{\link[=query_stac_flexible]{query_stac_flexible()}},
+\code{\link[=wri_overview]{wri_overview()}},
+\code{\link[=wri_overview_df]{wri_overview_df()}}
+}
+\concept{legacy}

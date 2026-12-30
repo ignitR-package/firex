@@ -1,47 +1,29 @@
+# Figure 5 of the "spatial-objects-aoi" vignette: a polygon AOI with and
+# without masking (firex >= 0.2). Needs the network (reads from KNB).
+#   Rscript inst/figures/fig5_bbox_vs_polygon.R [output.png]
 library(firex)
-library(terra)
-library(sf)
 
 save_figure <- function(output_path = file.path(tempdir(), "fig5_spatial_aoi_extent.png")) {
   dir.create(dirname(output_path), recursive = TRUE, showWarnings = FALSE)
 
   shp <- system.file("demos/data/Eaton_Perimeter_20250121.shp", package = "firex")
-  eaton_sf <- sf::st_read(shp, quiet = TRUE)
+  eaton <- terra::vect(shp)
 
-  # Retrieve WRI score using the polygon object.
-  # get_layer() uses the geometry extent for retrieval.
-  wri_eaton <- get_layer("WRI_score", aoi = eaton_sf)
+  # mask = FALSE: every cell of the polygon's bounding box (firex 0.1).
+  # mask = TRUE (default since 0.2): cells outside the perimeter are NA.
+  unmasked <- get_layer("WRI_score", aoi = eaton, mask = FALSE)
+  masked <- get_layer("WRI_score", aoi = eaton)
+  both <- c(unmasked, masked)
+  names(both) <- c("WRI_score", "WRI_score_masked")
 
-  # Convert polygon to terra and project it to the raster CRS for plotting.
-  eaton_vect <- terra::vect(eaton_sf)
-  eaton_vect <- terra::project(eaton_vect, terra::crs(wri_eaton))
-
-  # Get the polygon extent as a rectangle.
-  eaton_extent <- terra::as.polygons(terra::ext(eaton_vect), crs = terra::crs(wri_eaton))
-
-  pal <- hcl.colors(100, "YlOrRd", rev = TRUE)
-
-  png(output_path, width = 1400, height = 650, res = 150)
-  old_par <- par(no.readonly = TRUE)
-  on.exit({
-    par(old_par)
-    dev.off()
-  }, add = TRUE)
-
-  par(mfrow = c(1, 2), mar = c(3, 3, 4, 1))
-
-  plot(eaton_vect, main = "Input polygon and derived extent")
-  plot(eaton_extent, add = TRUE, border = "black", lwd = 2, lty = 2)
-
-  plot(
-    wri_eaton,
-    main = "Raster retrieved from polygon extent",
-    col = pal,
-    zlim = c(0, 1),
-    legend = FALSE
+  p <- wri_map_grid(
+    both, aoi = eaton, ncol = 2, boundaries = "none",
+    labels = c("mask = FALSE (bounding box)", "mask = TRUE (default)"),
+    title = "Eaton Fire perimeter as the area of interest",
+    subtitle = "Outline = fire perimeter",
+    legend_title = "WRI score (0-100)"
   )
-  plot(eaton_vect, add = TRUE, border = "black", lwd = 2)
-
+  ggplot2::ggsave(output_path, p, width = 9, height = 4.6, dpi = 120, bg = "white")
   invisible(output_path)
 }
 

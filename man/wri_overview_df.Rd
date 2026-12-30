@@ -2,16 +2,43 @@
 % Please edit documentation in R/wri_overview_df.R
 \name{wri_overview_df}
 \alias{wri_overview_df}
-\title{Get WRI catalog as a data frame}
+\title{Get the WRI STAC catalog as a data frame}
 \usage{
 wri_overview_df(fresh = TRUE)
 }
 \arguments{
-\item{fresh}{Logical. If TRUE (default), rebuilds the catalog from disk.}
+\item{fresh}{Logical. If `TRUE` (default), re-reads the catalog from disk
+(and refreshes the session cache). If `FALSE`, reuses the catalog
+already read in this session, reading it only the first time.}
 }
 \value{
-A data frame with one row per asset (COG/layer).
+A data frame with one row per asset (COG/layer), with columns
+  `id`, `collection`, `asset_name`, `asset_href`, `asset_type`, `datetime`,
+  `proj_code`, `data_type`, `wri_domain`, `wri_dimension`, `is_hosted`,
+  `xmin`, `ymin`, `xmax`, `ymax`.
 }
 \description{
-Returns a flattened data frame of all STAC items and their metadata.
+Returns a flattened data frame of all STAC items and their metadata, one
+row per asset (Cloud-Optimized GeoTIFF). The columns mirror the raw STAC
+properties (`wri_domain`, `wri_dimension`, `data_type`, ...), including
+their known quirks; [wri_layers()] gives a cleaned, labelled table.
 }
+\details{
+Note that the `xmin`/`ymin`/`xmax`/`ymax` columns are the STAC item
+bounding box in longitude/latitude, which is unreliable for this catalog
+(it crosses the antimeridian); the true grid is the EPSG:5070 extent of
+the rasters.
+}
+\examples{
+df <- wri_overview_df(fresh = FALSE)
+head(df[, c("id", "wri_domain", "wri_dimension")])
+
+}
+\seealso{
+Other legacy:
+\code{\link[=layer_info]{layer_info()}},
+\code{\link[=print.wri_overview]{print.wri_overview()}},
+\code{\link[=query_stac_flexible]{query_stac_flexible()}},
+\code{\link[=wri_overview]{wri_overview()}}
+}
+\concept{legacy}

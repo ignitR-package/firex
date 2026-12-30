@@ -11,3 +11,10 @@
 ^inst/demos/demo_output$
 
 ^.vscode\.*
+
+^data-raw$
+^dev$
+^man/figures/gallery-.*\.png$
+^Rplots\.pdf$
+^.*\.Rcheck$
+^firex_.*\.tar\.gz$
